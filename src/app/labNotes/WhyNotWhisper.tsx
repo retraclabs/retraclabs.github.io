@@ -58,8 +58,8 @@ export const WhyNotWhisper = () => (
       <Subhead>The Difference? Apunte Is Verbatim</Subhead>
       <p>
         Whisper is trained toward readable transcripts. It tidies stumbles, repetitions, and false
-        starts. Apunte reports what was actually said (e.g., <Code>“poke, poke my head around the corner”</Code>{' '})
-        where Whisper renders clean prose.
+        starts. Apunte reports what was actually said, repeated words and false starts included (a line like{' '}
+        <Code>“I, I just went back to check”</Code>), where Whisper renders clean prose.
       </p>
       <Quote>
         For notes, interviews, and any record you may need to rely on, hesitation and
@@ -229,8 +229,8 @@ export const WhyNotWhisper = () => (
     <Section title="Where Whisper Is Better">
       <p>
         On the hardest phrase in our sample — quiet, overlapping, two people talking across each other —{' '}
-        <Code>distil-large-v3</Code> recovered “look at us being all efficient” where Apple’s recogniser
-        produced “that’s a big, all efficient shit”. Whisper simply understood it better.
+        <Code>distil-large-v3</Code> recovered the words correctly where Apple’s recogniser turned them
+        into a different phrase entirely. Whisper simply understood it better.
       </p>
       <p>
         That is not a small thing, and if your recordings are consistently difficult, it is a real reason
