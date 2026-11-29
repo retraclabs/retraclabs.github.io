@@ -101,6 +101,22 @@ import apunteIpadPrivacyEs from '../assets/apunte/es/ipad/privacy.webp';
 /* Each app's own icon, from its project. Rebuild them with
    `python3 tools/app-icons.py`. See MAINTAINING.md → "Icons". */
 import getOnTheRugIcon from '../assets/get-on-the-rug/icon.webp';
+import getOnTheRugSpeaking from '../assets/get-on-the-rug/01-speaking.webp';
+import getOnTheRugSayItBack from '../assets/get-on-the-rug/02-say-it-back.webp';
+import getOnTheRugTopics from '../assets/get-on-the-rug/03-topics.webp';
+import getOnTheRugAnythingElse from '../assets/get-on-the-rug/04-anything-else.webp';
+import getOnTheRugGratitude from '../assets/get-on-the-rug/05-gratitude.webp';
+import getOnTheRugRugNight from '../assets/get-on-the-rug/06-rug-night.webp';
+import getOnTheRugRugNightCard from '../assets/get-on-the-rug/07-rug-night-card.webp';
+import getOnTheRugPrivate from '../assets/get-on-the-rug/08-private.webp';
+import getOnTheRugSpeakingEs from '../assets/get-on-the-rug/es/01-speaking.webp';
+import getOnTheRugSayItBackEs from '../assets/get-on-the-rug/es/02-say-it-back.webp';
+import getOnTheRugTopicsEs from '../assets/get-on-the-rug/es/03-topics.webp';
+import getOnTheRugAnythingElseEs from '../assets/get-on-the-rug/es/04-anything-else.webp';
+import getOnTheRugGratitudeEs from '../assets/get-on-the-rug/es/05-gratitude.webp';
+import getOnTheRugRugNightEs from '../assets/get-on-the-rug/es/06-rug-night.webp';
+import getOnTheRugRugNightCardEs from '../assets/get-on-the-rug/es/07-rug-night-card.webp';
+import getOnTheRugPrivateEs from '../assets/get-on-the-rug/es/08-private.webp';
 import hashDropIcon from '../assets/hash-drop/icon.webp';
 import apunteIcon from '../assets/apunte/icon.webp';
 import retazoIcon from '../assets/retazo/icon.webp';
@@ -286,6 +302,123 @@ export const projects: Project[] = [
     nextSteps: [
       'Gather feedback from TestFlight testers, on one phone and on two',
       'Launch on the App Store in English and Spanish, free to try, with Premium as a yearly plan or a lifetime unlock',
+    ],
+    // The app in English and in Spanish (both languages arrive with the first
+    // App Store release), captured 2026-11-29 with invented people only.
+    languageSince: { es: '1.0' },
+    screenshots: [
+      {
+        src: getOnTheRugSpeaking,
+        alt: 'One phone between two people: the top half, turned upside down, faces Alex, and the bottom half shows Sam speaking, with three minutes on the timer and the prompt “What scares me about money is…”.',
+        caption: 'One of you speaks while the timer runs; the other just listens, then says back what they heard.',
+        translations: {
+          es: {
+            src: getOnTheRugSpeakingEs,
+            alt: 'Un teléfono entre dos personas: la mitad de arriba, al revés, mira hacia Alex, y la de abajo muestra a Sam hablando, con tres minutos en el reloj y la frase «Lo que me asusta del dinero es…».',
+            caption: 'Uno habla mientras corre el reloj; el otro solo escucha y luego repite lo que oyó.',
+          },
+        },
+        width: 737,
+        height: 1600,
+      },
+      {
+        src: getOnTheRugSayItBack,
+        alt: 'Sam’s phone during the say-back: one minute on the timer, the prompt “What I heard you say is…”, and a note that Alex taps “I feel heard” on their phone once Sam has it.',
+        caption: 'On two phones, the listener says back what they heard, and the speaker taps “I feel heard” when they’ve got it.',
+        translations: {
+          es: {
+            src: getOnTheRugSayItBackEs,
+            alt: 'El teléfono de Sam mientras repite lo que oyó: un minuto en el reloj, la frase «Lo que te oí decir es…» y un aviso de que Alex toca «Me escuchaste» en su teléfono cuando Sam lo haya captado.',
+            caption: 'Con dos teléfonos, quien escucha repite lo que oyó, y quien habla toca «Me escuchaste» cuando lo captó.',
+          },
+        },
+        width: 737,
+        height: 1600,
+      },
+      {
+        src: getOnTheRugTopics,
+        alt: 'The setup screen, “What are we here to talk about?”: both of us or “Gotta minute?”, the three levels each round goes through, and a list of topics with “Something that hurt” chosen.',
+        caption: 'Ten topics or your own; take turns, or choose “Gotta minute?” when one of you has something to say.',
+        translations: {
+          es: {
+            src: getOnTheRugTopicsEs,
+            alt: 'La pantalla para empezar, «¿De qué venimos a hablar?»: los dos o «¿Tienes un minuto?», los tres niveles por los que pasa cada ronda y una lista de temas con «Algo que me dolió» elegido.',
+            caption: 'Diez temas o uno propio; por turnos, o «¿Tienes un minuto?» cuando solo uno tiene algo que decir.',
+          },
+        },
+        width: 737,
+        height: 1600,
+      },
+      {
+        src: getOnTheRugAnythingElse,
+        alt: 'In “Gotta minute?”, the listener’s screen reads “Thank you for letting me know. Is there anything else?”, with buttons for Yes, There’s More and That’s Everything, and then Sam responds.',
+        caption: 'In “Gotta minute?”, the listener asks “Thank you for letting me know. Is there anything else?”',
+        translations: {
+          es: {
+            src: getOnTheRugAnythingElseEs,
+            alt: 'En «¿Tienes un minuto?», la pantalla de quien escucha dice «Gracias por decírmelo. ¿Hay algo más?», con los botones Sí, hay más y Eso es todo, y después responde Sam.',
+            caption: 'En «¿Tienes un minuto?», quien escucha pregunta «Gracias por decírmelo. ¿Hay algo más?»',
+          },
+        },
+        width: 737,
+        height: 1600,
+      },
+      {
+        src: getOnTheRugGratitude,
+        alt: 'The summary of a talk about how we handle money: 31 minutes on the rug, 9 turns, no pauses, how each of them is leaving it, and what Alex and Sam are each grateful for.',
+        caption: 'The summary: five things each of you is grateful for, and one next step each.',
+        translations: {
+          es: {
+            src: getOnTheRugGratitudeEs,
+            alt: 'El resumen de una conversación sobre cómo manejamos el dinero: 31 minutos en la alfombra, 9 turnos, ninguna pausa, cómo se va cada uno y lo que Alex y Sam agradecen.',
+            caption: 'El resumen: cinco cosas que cada uno agradece y un próximo paso para cada uno.',
+          },
+        },
+        width: 737,
+        height: 1600,
+      },
+      {
+        src: getOnTheRugRugNight,
+        alt: 'Rug Night, round 2: a wheel with the group’s names and a Spin button, to pair a speaker with a listener.',
+        caption: 'Rug Night, for three or more on one phone: spin the wheel to pair a speaker and a listener.',
+        translations: {
+          es: {
+            src: getOnTheRugRugNightEs,
+            alt: 'Noche de Alfombra, ronda 2: una ruleta con los nombres del grupo y un botón Girar, para formar la pareja de quien habla y quien escucha.',
+            caption: 'Noche de Alfombra, para tres o más con un solo teléfono: la ruleta elige quién habla y quién escucha.',
+          },
+        },
+        width: 737,
+        height: 1600,
+      },
+      {
+        src: getOnTheRugRugNightCard,
+        alt: 'A Rug Night turn: “Priya talks. Dev only listens.” The card asks “What’s a piece of advice that actually stuck with you?”, with 46 seconds left.',
+        caption: 'Draw a card and talk for 30, 60, or 90 seconds while the listener just listens.',
+        translations: {
+          es: {
+            src: getOnTheRugRugNightCardEs,
+            alt: 'Un turno de Noche de Alfombra: «Priya habla. Dev solo escucha.» La carta pregunta «¿Qué consejo se te quedó grabado de verdad?», con 46 segundos restantes.',
+            caption: 'Sale una carta y quien habla tiene 30, 60 o 90 segundos mientras el otro solo escucha.',
+          },
+        },
+        width: 737,
+        height: 1600,
+      },
+      {
+        src: getOnTheRugPrivate,
+        alt: 'The Home screen: one phone laid flat on the rug between you, two phones joined by a code, or Rug Night for three or more, with the safety note at the bottom.',
+        caption: 'Home: one phone between you, two phones joined by a code, or Rug Night for a group.',
+        translations: {
+          es: {
+            src: getOnTheRugPrivateEs,
+            alt: 'La pantalla Inicio: un teléfono sobre la alfombra entre los dos, dos teléfonos unidos por un código o la Noche de Alfombra para tres o más, con la nota de seguridad abajo.',
+            caption: 'Inicio: un teléfono entre los dos, dos unidos con un código o la Noche de Alfombra en grupo.',
+          },
+        },
+        width: 737,
+        height: 1600,
+      },
     ],
   },
   {
