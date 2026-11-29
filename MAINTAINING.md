@@ -882,17 +882,24 @@ two rules prevent it:
 Never give an unannounced project a Spanish `summary`: a summary is what
 announces a project, in any language.
 
-### Pages That Stay in English
+### Pages Still in English
 
-The About page, the beta form, the Thanks page, lab notes, and every privacy
-policy and terms page are English only. In Spanish they keep the Spanish menu
-bar and footer, show a line saying the page is only available in English, and
-are marked as English. That wrapper is `EnglishOnly`, in `App.tsx`.
+Every page is getting Spanish (Jarred, November 29, 2026). Until a page has
+it, it is wrapped in `EnglishOnly`, in `App.tsx`: in Spanish it keeps the
+Spanish menu bar and footer, shows a line saying the page is only available
+in English, and is marked as English. Still English: the About page, the beta
+form, the sync explainer, lab notes, and every privacy policy and terms page.
 
-**Keep the legal pages in English** until they are translated professionally.
-A Spanish privacy policy or Terms of Use is a legal document in its own
-right, so a loose translation could promise something the English doesn't.
-When one is translated, add a line saying the English version governs.
+**A page with Spanish** keeps its words for both languages in a `COPY` object
+at the top of its file, keyed by language, so its layout is written once (the
+Thanks page is the model). Change the English, and change the Spanish in the
+same commit. Take the page out of `EnglishOnly` in `App.tsx`.
+
+**Legal pages get Spanish too, but only on Jarred's yes.** A Spanish privacy
+policy or Terms of Use is a legal document in its own right, so a loose
+translation could promise something the English doesn't. Each Spanish legal
+page says the English version governs, and none goes live until Jarred has
+read it and approved it.
 
 ### Spanish Style
 

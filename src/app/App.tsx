@@ -229,7 +229,7 @@ export default function App() {
       ) : path === '#/about' ? (
         <EnglishOnly><About /></EnglishOnly>
       ) : path === '#/thanks' ? (
-        <EnglishOnly><Thanks /></EnglishOnly>
+        <Thanks />
       ) : path === SYNC_EXPLAINER_PATH ? (
         <EnglishOnly><SyncExplainer /></EnglishOnly>
       ) : labNote ? (
