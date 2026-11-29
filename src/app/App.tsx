@@ -26,7 +26,7 @@ import { SyncExplainer, SYNC_EXPLAINER_PATH } from './components/SyncExplainer';
 import { SyncNotice } from './components/SyncNotice';
 import { getProjectBySlug } from './data/projects';
 import { LANGUAGES, preferredLanguage, rememberLanguage, type Language } from './data/languages';
-import { getLabNote } from './labNotes';
+import { getLabNote, localizeNote } from './labNotes';
 import { heroDissipatedAt } from './heroChoreography';
 import { LanguageProvider } from './i18n/context';
 import { STRINGS } from './i18n/strings';
@@ -233,7 +233,11 @@ export default function App() {
       ) : path === SYNC_EXPLAINER_PATH ? (
         <SyncExplainer />
       ) : labNote ? (
-        <EnglishOnly><LabNotePage note={labNote} /></EnglishOnly>
+        localizeNote(labNote, language).translated ? (
+          <LabNotePage note={labNote} />
+        ) : (
+          <EnglishOnly><LabNotePage note={labNote} /></EnglishOnly>
+        )
       ) : activeProject ? (
         <ProjectDetail project={activeProject} />
       ) : (

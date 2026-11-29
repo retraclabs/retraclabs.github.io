@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useRef, useState } from 'r
 import { motion, useReducedMotion } from 'motion/react';
 import { Check, Copy } from 'lucide-react';
 import { ACCENTS, type AccentStyle } from '../data/accents';
+import { useLanguage } from '../i18n/context';
 
 /* The building blocks a lab note is written in.
 
@@ -74,6 +75,10 @@ export const Note = ({ children }: { children: React.ReactNode }) => (
 export const Command = ({ children }: { children: string }) => {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const timer = useRef<number>();
+  const es = useLanguage().language === 'es';
+  const labels = es
+    ? { copied: 'Copiado', failed: 'No se pudo copiar', copy: 'Copiar' }
+    : { copied: 'Copied', failed: 'Copy Failed', copy: 'Copy' };
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -114,7 +119,7 @@ export const Command = ({ children }: { children: string }) => {
         {/* Icon only on a phone, where the command needs the room; the words
             stay available to screen readers either way. */}
         <span aria-live="polite" className="sr-only sm:not-sr-only">
-          {state === 'copied' ? 'Copied' : state === 'failed' ? 'Copy Failed' : 'Copy'}
+          {state === 'copied' ? labels.copied : state === 'failed' ? labels.failed : labels.copy}
         </span>
       </button>
     </div>

@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, ArrowUpRight, FlaskConical } from 'lucide-react';
-import type { LabNote } from '../labNotes';
+import { localizeNote, type LabNote } from '../labNotes';
+import { useLanguage, useStrings } from '../i18n/context';
 import { LabNoteAccent } from '../labNotes/kit';
 import { getProjectBySlug, isMacOnly } from '../data/projects';
 import { ACCENTS } from '../data/accents';
@@ -19,8 +20,11 @@ export const LabNotePage = ({ note }: { note: LabNote }) => {
   const project = getProjectBySlug(note.projectSlug);
   const accent = ACCENTS[project?.accent ?? 'sky'];
   const productHref = project ? `#/projects/${project.slug}` : '#apps';
-  const productName = project?.name ?? 'the Lab';
-  const { Body } = note;
+  const { language } = useLanguage();
+  const t = useStrings();
+  const es = language === 'es';
+  const productName = project?.name ?? (es ? 'el laboratorio' : 'the Lab');
+  const { title, standfirst, dateline, Body } = localizeNote(note, language);
 
   return (
     <main className="relative z-10 px-4 sm:px-6 pt-32 sm:pt-36 pb-20 min-h-screen">
@@ -32,7 +36,7 @@ export const LabNotePage = ({ note }: { note: LabNote }) => {
           className="inline-flex items-center gap-2 text-sm font-mono font-bold text-zinc-400 light:text-zinc-600 hover:text-white light:hover:text-zinc-900 transition-colors mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back to {productName}
+          {es ? 'Volver a' : 'Back to'} {productName}
         </motion.a>
 
         <article>
@@ -46,16 +50,16 @@ export const LabNotePage = ({ note }: { note: LabNote }) => {
             <div className="relative z-10">
               <div className={'flex items-center gap-2 text-xs font-mono font-black uppercase tracking-widest mb-5 ' + accent.text}>
                 <FlaskConical className="w-4 h-4" aria-hidden="true" />
-                Lab Notes · {productName}
+                {t.project.labNotes} · {productName}
               </div>
               <h1 className="text-4xl sm:text-5xl font-black text-white light:text-zinc-900 uppercase leading-[0.95] mb-6">
-                {note.title}
+                {title}
               </h1>
               <p className="text-lg sm:text-xl text-zinc-300 light:text-zinc-700 font-medium leading-relaxed">
-                {note.standfirst}
+                {standfirst}
               </p>
-              {note.dateline ? (
-                <p className="mt-6 text-sm font-mono font-bold text-zinc-400 light:text-zinc-600">{note.dateline}</p>
+              {dateline ? (
+                <p className="mt-6 text-sm font-mono font-bold text-zinc-400 light:text-zinc-600">{dateline}</p>
               ) : null}
             </div>
           </motion.header>
@@ -86,7 +90,7 @@ export const LabNotePage = ({ note }: { note: LabNote }) => {
               className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-zinc-900 light:bg-white text-white light:text-zinc-900 font-bold border-2 border-zinc-700 light:border-zinc-300 hover:border-white light:hover:border-zinc-900 transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />
-              About {project.name}
+              {es ? 'Acerca de' : 'About'} {project.name}
             </a>
             {project.appStoreUrl ? (
               <a
@@ -95,7 +99,7 @@ export const LabNotePage = ({ note }: { note: LabNote }) => {
                 rel="noopener noreferrer"
                 className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-cyan-400 text-black font-black border-2 border-cyan-400 hover:bg-yellow-400 hover:border-yellow-400 transition-colors"
               >
-                {isMacOnly(project) ? 'Download on the Mac App Store' : 'Download on the App Store'}
+                {t.project.download(isMacOnly(project))}
                 <ArrowUpRight className="w-5 h-5" />
               </a>
             ) : null}

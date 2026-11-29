@@ -315,9 +315,9 @@ export const WhyNotWhisper = () => (
           href="mailto:retrac.labs@gmail.com"
           className="underline decoration-2 underline-offset-2 hover:text-white light:hover:text-zinc-900 transition-colors"
         >
-          we would like to hear about it.,
-        </a>{' '}
-        and if you are choosing between transcription tools, we would rather you picked the right one for
+          we would like to hear about it
+        </a>
+        , and if you are choosing between transcription tools, we would rather you picked the right one for
         your work than ours.
       </Note>
     </Section>

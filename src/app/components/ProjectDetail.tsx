@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { ArrowLeft, ArrowUpRight, CheckCircle2, FlaskConical, Sparkles } from 'lucide-react';
 import { Project, projects, isAnnounced, isMacOnly, isShipped, platformsOf } from '../data/projects';
 import { ACCENTS } from '../data/accents';
-import { getLabNotesFor } from '../labNotes';
+import { getLabNotesFor, localizeNote } from '../labNotes';
 import { useLanguage, useStrings } from '../i18n/context';
 import { appLanguage, localizeProject } from '../i18n/projects';
 import { AccentGlow } from './AccentGlow';
@@ -330,10 +330,12 @@ export const ProjectDetail = ({ project: english }: ProjectDetailProps) => {
             transition={{ duration: 0.55, delay: 0.3 }}
             className="mt-6 space-y-4"
           >
-            {labNotes.map((note) => (
+            {labNotes.map((labNote) => {
+              const note = localizeNote(labNote, language);
+              return (
               <a
-                key={note.href}
-                href={note.href}
+                key={labNote.href}
+                href={labNote.href}
                 className="group flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6 border-4 border-zinc-800 light:border-zinc-200 bg-[#0f0f12] light:bg-zinc-50 rounded-[1.5rem] sm:rounded-[2rem] p-6 sm:p-8 hover:border-white light:hover:border-zinc-900 transition-colors"
               >
                 <div className={'p-4 rounded-2xl shrink-0 self-start sm:self-center ' + accent.iconBg}>
@@ -342,22 +344,19 @@ export const ProjectDetail = ({ project: english }: ProjectDetailProps) => {
                 <div className="flex-1">
                   <div className="text-xs font-mono font-black text-zinc-400 light:text-zinc-600 uppercase tracking-widest mb-2">
                     {t.project.labNotes}
-                    {/* Notes aren't translated yet: say so before the click. */}
-                    {t.project.inEnglish ? ` · ${t.project.inEnglish}` : null}
+                    {/* A note not yet in this language: say so before the click. */}
+                    {!note.translated && t.project.inEnglish ? ` · ${t.project.inEnglish}` : null}
                   </div>
-                  <h2 lang="en" className="text-2xl font-black text-white light:text-zinc-900 mb-2">{note.title}</h2>
-                  {language !== 'en' && note.translations?.[language] ? (
-                    <p className="text-zinc-400 light:text-zinc-600 font-medium leading-relaxed">{note.translations[language]!.blurb}</p>
-                  ) : (
-                    <p lang="en" className="text-zinc-400 light:text-zinc-600 font-medium leading-relaxed">{note.blurb}</p>
-                  )}
+                  <h2 lang={note.translated ? undefined : 'en'} className="text-2xl font-black text-white light:text-zinc-900 mb-2">{note.title}</h2>
+                  <p lang={note.blurbTranslated ? undefined : 'en'} className="text-zinc-400 light:text-zinc-600 font-medium leading-relaxed">{note.blurb}</p>
                 </div>
                 <span className={'inline-flex items-center gap-2 font-mono font-black text-sm shrink-0 ' + accent.text}>
                   {t.project.readNote}
                   <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
               </a>
-            ))}
+              );
+            })}
           </motion.section>
         ) : null}
 

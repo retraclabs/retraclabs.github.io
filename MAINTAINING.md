@@ -856,7 +856,7 @@ rest of App.tsx compares against `#/about`, never `#/es/about`.
 | Mission statement | `src/app/data/mission.ts` (`MISSION_IN`) |
 | Product copy: teasers, summaries, descriptions, lists, price | `src/app/data/projects.es.ts` |
 | Screenshot alt text and captions | each screenshot's `translations` in `projects.ts` |
-| A lab note's card blurb | its `translations` in `src/app/labNotes/index.ts` |
+| A lab note | its `translations` in `src/app/labNotes/index.ts`, and its `.es.tsx` beside the English |
 
 Components read the language with `useLanguage()` and the interface text with
 `useStrings()`, both from `src/app/i18n/context.tsx`.
@@ -887,8 +887,8 @@ announces a project, in any language.
 Every page is getting Spanish (Jarred, November 29, 2026). Until a page has
 it, it is wrapped in `EnglishOnly`, in `App.tsx`: in Spanish it keeps the
 Spanish menu bar and footer, shows a line saying the page is only available
-in English, and is marked as English. Still English: lab notes and every
-privacy policy and terms page.
+in English, and is marked as English. Still English: every privacy policy and
+terms page (and any new lab note until its Spanish is written).
 
 **A page with Spanish** keeps its words for both languages in a `COPY` object
 at the top of its file, keyed by language, so its layout is written once (the
@@ -1032,6 +1032,16 @@ link, and the download button at the end all come from that row. `App.tsx` and
 `dateline` is optional, but include it for anything with measurements in it.
 Benchmarks go stale, and the reader should see when these were taken before
 they read the numbers.
+
+### A Note in Spanish
+
+The Spanish is a second component beside the English, `WhyNotWhisper.es.tsx`
+next to `WhyNotWhisper.tsx`, with the same sections, charts, and numbers. Its
+row's `translations.es` carries it as `Body`, with the Spanish `title`,
+`standfirst`, `blurb`, and `dateline`. A note whose translation has only a
+`blurb` shows its card in Spanish and the note itself in English, saying so;
+once it has a `Body`, the whole note is Spanish. Edit the English, then the
+Spanish, in the same commit, and check that every number still matches.
 
 ### Before You Publish One
 
