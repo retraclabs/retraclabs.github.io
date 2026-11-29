@@ -225,7 +225,7 @@ export default function App() {
       ) : path === '#/get-on-the-rug/terms' ? (
         <GetOnTheRugRedirect to={APPLE_STANDARD_EULA} label="terms of use" />
       ) : path === '#/early-access' ? (
-        <EnglishOnly><EarlyAccess /></EnglishOnly>
+        <EarlyAccess />
       ) : path === '#/about' ? (
         <EnglishOnly><About /></EnglishOnly>
       ) : path === '#/thanks' ? (

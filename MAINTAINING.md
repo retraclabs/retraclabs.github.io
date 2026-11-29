@@ -887,8 +887,8 @@ announces a project, in any language.
 Every page is getting Spanish (Jarred, November 29, 2026). Until a page has
 it, it is wrapped in `EnglishOnly`, in `App.tsx`: in Spanish it keeps the
 Spanish menu bar and footer, shows a line saying the page is only available
-in English, and is marked as English. Still English: the About page, the beta
-form, lab notes, and every privacy policy and terms page.
+in English, and is marked as English. Still English: the About page, lab
+notes, and every privacy policy and terms page.
 
 **A page with Spanish** keeps its words for both languages in a `COPY` object
 at the top of its file, keyed by language, so its layout is written once (the
@@ -1264,6 +1264,11 @@ top of `EarlyAccess.tsx`:
 ```ts
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mnpqkgqo';
 ```
+
+**The answers arrive in English in either language.** The Spanish form shows
+Spanish labels but sends the English value of every choice, so the inbox
+reads the same for everyone, and its subject line ends "(Spanish form)", so
+you know to write back in Spanish.
 
 **The free tier is 50 submissions a month across the whole Formspree account,
 not per form.** That number is shared with any other form you add later, so
