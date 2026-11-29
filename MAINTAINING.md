@@ -895,11 +895,12 @@ at the top of its file, keyed by language, so its layout is written once (the
 Thanks page is the model). Change the English, and change the Spanish in the
 same commit. Take the page out of `EnglishOnly` in `App.tsx`.
 
-**Legal pages get Spanish too, but only on Jarred's yes.** A Spanish privacy
+**Legal pages stay in English for now** (Jarred, November 29, 2026, after
+reading a draft of the shared privacy policy in Spanish). A Spanish privacy
 policy or Terms of Use is a legal document in its own right, so a loose
-translation could promise something the English doesn't. Each Spanish legal
-page says the English version governs, and none goes live until Jarred has
-read it and approved it.
+translation could promise something the English doesn't. If he asks for them
+later, each Spanish legal page says the English version governs, and none
+goes live until he has read it and approved it.
 
 ### Spanish Style
 
