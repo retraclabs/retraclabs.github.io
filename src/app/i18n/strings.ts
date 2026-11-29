@@ -194,8 +194,7 @@ const es: Strings = {
       'entregarlos. Todo lo que las apps hacen con tus datos sigue ocurriendo en tu dispositivo.',
     howItWillWork: 'Cómo funcionará',
     gotIt: 'Entendido',
-    // Remove once the explainer page is in Spanish.
-    explainerInEnglish: 'en inglés',
+    explainerInEnglish: '',
   },
   englishOnly: 'Esta página solo está disponible en inglés.',
   footer: {

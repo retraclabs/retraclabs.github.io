@@ -888,7 +888,7 @@ Every page is getting Spanish (Jarred, November 29, 2026). Until a page has
 it, it is wrapped in `EnglishOnly`, in `App.tsx`: in Spanish it keeps the
 Spanish menu bar and footer, shows a line saying the page is only available
 in English, and is marked as English. Still English: the About page, the beta
-form, the sync explainer, lab notes, and every privacy policy and terms page.
+form, lab notes, and every privacy policy and terms page.
 
 **A page with Spanish** keeps its words for both languages in a `COPY` object
 at the top of its file, keyed by language, so its layout is written once (the
@@ -935,8 +935,10 @@ browser.
 - **The card:** `src/app/components/SyncNotice.tsx`. Its words are in
   `src/app/i18n/strings.ts` under `syncNotice`, in English and Spanish.
 - **The page it links to:** `src/app/components/SyncExplainer.tsx`, at
-  `#/sync`. English only for now, so the Spanish card's button says "en
-  inglés" (`explainerInEnglish`; empty it once the page is translated).
+  `#/sync`, in English and Spanish. (`explainerInEnglish` in `strings.ts`
+  adds "en inglés" to the card's button; it's empty now that the page is
+  translated. Fill it again only if a replacement page starts out English
+  only.)
 - **Where the words come from:** `~/Documents/RetracLabs/Sync Statement.md`,
   which every sentence has to match, and `Sync Encryption Standard.md` beside
   it, which says what we may and may not promise. Change the statement
