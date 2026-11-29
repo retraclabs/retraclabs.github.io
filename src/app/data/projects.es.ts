@@ -34,9 +34,41 @@ export type ProjectTranslation = ProjectText & {
 };
 
 export const PROJECTS_ES: Record<string, ProjectTranslation> = {
+  // Neutral Spanish for Mexico and Spain, like the app: no ustedes or vosotros,
+  // and the app's own words (Noche de Alfombra, «¿Tienes un minuto?», alfombra).
   'get-on-the-rug': {
     teaser: 'Una forma guiada de que dos personas tengan una conversación difícil, un turno a la vez.',
-    summary: 'Una forma guiada de tener esa conversación difícil. Dos personas, un tapete, un turno a la vez.',
+    summary: 'Una forma guiada de tener esa conversación difícil. Dos personas, una alfombra, un turno a la vez.',
+    description:
+      'Get On The Rug le da forma a una conversación difícil entre dos personas. Se elige un tema o uno propio, se ' +
+      'leen juntos en voz alta cinco reglas breves y empieza la conversación. Uno habla durante uno, dos, tres o cinco ' +
+      'minutos mientras el otro escucha. Luego quien escucha tiene un minuto para repetir lo que oyó, y quien habla ' +
+      'le dice qué captó bien y qué falta. Cada ronda va un nivel más a fondo, de «lo que pasó» a «lo que hay debajo» ' +
+      'y a «lo que necesito», y la conversación cierra con lo que cada uno agradece del otro y un próximo paso para cada ' +
+      'uno. Cualquiera de los dos puede pausar durante un turno. Cuando solo uno tiene algo que decir, está ' +
+      '«¿Tienes un minuto?»: esa persona habla en cada turno, cada vez un nivel más a fondo, y la otra repite lo que ' +
+      'oyó, pregunta «¿Hay algo más?» y responde al final.\n\n' +
+      'Para un grupo, Noche de Alfombra lo convierte en un juego de fiesta para tres o más personas con un solo ' +
+      'teléfono: una ruleta elige quién habla y quién escucha, quien habla tiene 30, 60 o 90 segundos, y el grupo ' +
+      'vota si quien escucha captó la idea.\n\n' +
+      'Funciona con un teléfono sobre la alfombra, entre los dos, con la mitad de arriba de la pantalla girada hacia ' +
+      'quien se sienta enfrente, o con dos teléfonos unidos por un código de cuatro caracteres. Dos teléfonos se ' +
+      'comunican directamente por Wi-Fi, sin ningún servidor de por medio, y la conexión entre ellos está cifrada. ' +
+      'La app no abre conexiones a internet por sí sola, no pide cuenta y no tiene analíticas; Apple se encarga de ' +
+      'las compras. Los tres primeros usos en cada teléfono son gratis, sean conversaciones o Noches de Alfombra, y ' +
+      'Premium desbloquea el resto, con un plan anual o una compra única de por vida. En inglés y en español. ' +
+      'Buscamos testers para la beta. Su propio sitio es getontherug.co.\n\n' +
+      'Get On The Rug no es terapia, orientación psicológica ni atención en crisis. Si en algún momento no te ' +
+      'sientes a salvo, detente y busca ayuda. Get On The Rug™ es una marca comercial de Thomas Brad Murphy.',
+    highlights: [
+      'Uno habla, el otro escucha: turnos de uno, dos, tres o cinco minutos, y luego un minuto para que quien escucha repita lo que oyó. O «¿Tienes un minuto?», cuando solo uno tiene algo que decir.',
+      'Un teléfono, dos o todo un grupo: un teléfono sobre la alfombra entre los dos, dos teléfonos unidos por un código de cuatro caracteres (se conectan directamente por Wi-Fi, con la conexión cifrada y sin ningún servidor de por medio) o un teléfono que pasa de mano en mano en la Noche de Alfombra.',
+      'Sin servidores, sin cuenta: la app no abre conexiones a internet por sí sola, no tiene analíticas y nunca graba lo que se dice en voz alta. Apple se encarga de las compras.',
+    ],
+    nextSteps: [
+      'Reunir los comentarios de quienes la prueban en TestFlight, con un teléfono y con dos',
+      'Lanzarla en el App Store en inglés y en español, gratis para probar, con Premium como plan anual o compra única de por vida',
+    ],
   },
 
   'hash-drop': {

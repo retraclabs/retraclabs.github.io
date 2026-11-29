@@ -259,27 +259,33 @@ export const projects: Project[] = [
       'A guided way to have the hard conversation. Two people, one rug, one turn at a time.',
     description:
       'Get On The Rug gives a hard conversation between two people a shape. Pick a topic or name your own, ' +
-      'read five short rules out loud together, and begin. One of you speaks for two, three, or five minutes while ' +
+      'read five short rules out loud together, and begin. One of you speaks for one, two, three, or five minutes while ' +
       'the other listens. Then the listener has a minute to say back what they heard, and the speaker tells them ' +
       'what they got right and what is missing. Each round goes a level deeper, from what happened to what\'s ' +
       'underneath to what you need, and the conversation closes with what you\'re grateful for about each other ' +
-      'and one next step each. Either of you can pause during a turn.\n\n' +
+      'and one next step each. Either of you can pause during a turn. When only one of you has something to say, ' +
+      'choose “Gotta minute?”: that person speaks each turn, a level deeper each time, and the other says it back, ' +
+      'asks “Is there anything else?”, and responds at the end.\n\n' +
+      'For a group, Rug Night makes it a party game for three or more people on one phone: a wheel pairs a speaker ' +
+      'and a listener, the speaker talks for 30, 60, or 90 seconds, and the room votes on whether the listener ' +
+      'caught the point.\n\n' +
       'Use one phone lying flat on the rug between you, with the top half of the screen turned to face whoever ' +
       'sits at the top, or two phones joined by a four-character code. Two phones talk to each other directly ' +
       'over Wi-Fi, with no server in between, and the link between them is encrypted. The app makes ' +
       'no internet connections of its own and has no account and no analytics; purchases are handled by Apple. ' +
-      'The first three conversations on each phone are free, and Premium is a one-time purchase, with no ' +
-      'subscription, that unlocks the rest. Looking for beta testers. Its own site is getontherug.co.\n\n' +
+      'The first three uses on each phone are free, conversations and Rug Nights alike, and Premium unlocks the ' +
+      'rest, as a yearly plan or a one-time lifetime purchase. In English and Spanish. Looking for beta testers. ' +
+      'Its own site is getontherug.co.\n\n' +
       'Get On The Rug isn\'t therapy, counseling, or crisis support. If you ever feel unsafe, stop and get help. ' +
       'Get On The Rug™ is a trademark of Thomas Brad Murphy.',
     highlights: [
-      'One speaks, one listens: timed turns of two, three, or five minutes, then a minute for the listener to say back what they heard.',
-      'One phone or two: lay one phone flat between you, or join two phones with a four-character code. They link directly over Wi-Fi, encrypted, with no server in between.',
+      'One speaks, one listens: timed turns of one, two, three, or five minutes, then a minute for the listener to say back what they heard. Or “Gotta minute?”, when only one of you has something to say.',
+      'One phone, two, or a whole room: lay one phone flat between you, join two phones with a four-character code (they link directly over Wi-Fi, encrypted, with no server in between), or pass one phone around for Rug Night.',
       'No servers, no account: the app makes no internet connections of its own, has no analytics, and never records what anyone says aloud. Purchases are handled by Apple.',
     ],
     nextSteps: [
       'Gather feedback from TestFlight testers, on one phone and on two',
-      'Launch on the App Store, free with a one-time Premium unlock',
+      'Launch on the App Store in English and Spanish, free to try, with Premium as a yearly plan or a lifetime unlock',
     ],
   },
   {
