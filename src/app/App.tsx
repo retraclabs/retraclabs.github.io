@@ -227,7 +227,7 @@ export default function App() {
       ) : path === '#/early-access' ? (
         <EarlyAccess />
       ) : path === '#/about' ? (
-        <EnglishOnly><About /></EnglishOnly>
+        <About />
       ) : path === '#/thanks' ? (
         <Thanks />
       ) : path === SYNC_EXPLAINER_PATH ? (

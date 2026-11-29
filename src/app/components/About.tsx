@@ -1,7 +1,9 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, ArrowUpRight, Mail } from 'lucide-react';
-import { MISSION, MISSION_SHORT } from '../data/mission';
+import { MISSION_IN } from '../data/mission';
+import type { Language } from '../data/languages';
+import { useLanguage } from '../i18n/context';
 
 /* ─────────────────────────────────────────────────────────────────────────────
    YOUR BIT. Everything you need to change on this page is in this one block.
@@ -120,6 +122,116 @@ const PRINCIPLES: { title: string; body: string }[] = [
   },
 ];
 
+/* ─────────────────────────────────────────────────────────────────────────────
+   SPANISH. The page's words in Spanish, one for one with the English above.
+   Edit the English, then its Spanish here, in the same commit. (The mission
+   comes from mission.ts in both languages.)
+   ───────────────────────────────────────────────────────────────────────────── */
+const ES = {
+  photoAlt: 'Jarred Carter, sonriendo, con una camiseta negra sin mangas sobre un fondo claro liso.',
+  role: 'Fundador',
+  tagline:
+    'Ingeniero de seguridad en la ciudad de Nueva York. Retrac Labs es donde va la parte de software de todo eso.',
+  bio: [
+    'Empecé a los nueve años, cuando una tarea escolar voluntaria sobre el orador motivacional Zig Ziglar se ' +
+      'convirtió en una entrevista telefónica con él y en una oferta de trabajo permanente del periódico más grande ' +
+      'del estado. Seguí en el periodismo hasta que tuve mi primera Macintosh, a los once, que todavía tengo y uso, ' +
+      'y decidí escribir software.',
+
+    'Terminé dos licenciaturas en Marshall con beca completa, Ciencias de la Computación y Ciberseguridad, porque ' +
+      'las materias coincidían lo suficiente para hacer ambas, y sumé el español como especialidad secundaria. ' +
+      'Bastó un curso de estructuras de datos para desviarme de la ingeniería de software hacia la seguridad, un ' +
+      'camino muy cercano, y llegué a Nueva York como becario de CyberCorps para hacer una maestría en NYU. Ahí me ' +
+      'formé en pruebas de penetración e ingeniería inversa, y luego me gradué en un mercado laboral que no estaba ' +
+      'contratando. Había pasado años aprendiendo cómo el software puede traicionar a quienes lo usan, así que en ' +
+      'vez de esperar a que el mercado se moviera, construí lo contrario. Eso es Retrac Labs.',
+
+    'Que todo viva en tu dispositivo no es una función que puse al azar en una lista: miré el estado actual de la ' +
+      'vigilancia y lo convertí en todo el diseño. Retrac Labs nació del deseo de asegurar que tus datos sean ' +
+      'tuyos, en lugar de confiárselos a alguien más para que los proteja. Todo está hecho para usuarios avanzados ' +
+      'de macOS que llevan su trabajo y su vida en el ecosistema de Apple, y que quieren que ambos sigan siendo ' +
+      'suyos.',
+
+    'Lejos del teclado, doy clases de Lagree, que son cincuenta minutos de pedirle a la gente que se quede en ' +
+      'movimientos difíciles un poco más de lo que quisiera. Una vez a la semana tomo Pilates clásico como alumno, ' +
+      'y modelo en mis ratos libres, algo que suele sorprender a la gente mucho menos que lo de la ciberseguridad. ' +
+      'Fuera de eso, mi tiempo se va en cafeterías y clubes de jazz del West Village, conciertos, la playa de Fire ' +
+      'Island en verano y en asegurarme de no perderme ni una fiesta de lanzamiento de un álbum de Taylor Swift.',
+  ],
+  mac2011Alt: 'Jarred Carter de niño, en casa con un perrito blanco, captado por una webcam.',
+  mac2011Caption: 'Tomada con esa Macintosh, con su propia cámara. 19 de febrero de 2011.',
+  lifePhotoAlt: 'Jarred Carter al aire libre en Manhattan, cargando un perro doodle grande de color crema.',
+  macPhotoAlt: 'La Macintosh que tuve a los once años, todavía en mi escritorio y todavía funcionando.',
+  macPhotoCaption:
+    'Mi primera Macintosh, comprada en 19XX. Todavía funciona. Ningún servidor tuvo que seguir encendido, y nadie ' +
+    'la revocó.',
+  credentials: [
+    { label: 'Maestría (M.S.) en Ciberseguridad', detail: 'NYU Tandon' },
+    { label: 'Becario de CyberCorps', detail: 'Beca Scholarship for Service de la NSF' },
+    {
+      label: 'Licenciaturas (B.S.) en Ciencias de la Computación y Ciberseguridad',
+      detail: 'Marshall, dos títulos con beca completa',
+    },
+    { label: 'Pruebas de penetración e ingeniería inversa', detail: 'Me formé en eso y luego tomé el camino contrario' },
+  ],
+  principles: [
+    {
+      title: 'En tu dispositivo, de forma predeterminada',
+      body: 'Si una función puede ejecutarse en tu Mac o iPhone, lo hace. No como un ajuste que tienes que buscar, sino como la única forma en que funciona.',
+    },
+    {
+      title: 'Comprobable, no prometido',
+      body: 'Varias de estas apps salen sin el permiso de red, así que no pueden comunicarse con nosotros aunque quisiéramos. Puedes comprobarlo en el binario firmado, en lugar de creernos.',
+    },
+    {
+      title: 'Hechas para seguir funcionando',
+      body: 'Sin cuentas. Nada que deje de funcionar porque un servidor desapareció.',
+    },
+  ],
+  back: 'Volver al laboratorio',
+  personalSite: 'Sitio personal',
+  getInTouch: 'Ponte en contacto',
+  longerVersion: 'La versión larga',
+  whyRetrac: 'Por qué «Retrac»',
+  whyRetracBody:
+    'Retrac es mi apellido, Carter, al revés. En la universidad, mi mejor amigo y yo nos llamábamos así, con el ' +
+    'nombre y el apellido escritos al revés, cuando salíamos los fines de semana, y cuando alguien me lo recordó ' +
+    'este año, el nombre se quedó.',
+  howBuilt: 'Cómo se hacen las apps',
+  seeLab: ['Mira lo que hay en el laboratorio', 'Disponibles y en progreso'],
+  testBuild: ['Prueba una versión', 'Únete al programa beta'],
+};
+
+/** The page's words in `language`: the English constants above, or ES. */
+const wordsFor = (language: Language) =>
+  language === 'es'
+    ? ES
+    : {
+        photoAlt: FOUNDER_PHOTO_ALT,
+        role: FOUNDER_ROLE,
+        tagline: FOUNDER_TAGLINE,
+        bio: FOUNDER_BIO,
+        mac2011Alt: MAC_2011_ALT,
+        mac2011Caption: MAC_2011_CAPTION,
+        lifePhotoAlt: LIFE_PHOTO_ALT,
+        macPhotoAlt: MAC_PHOTO_ALT,
+        macPhotoCaption: MAC_PHOTO_CAPTION,
+        credentials: CREDENTIALS,
+        principles: PRINCIPLES,
+        back: 'Back to Lab',
+        personalSite: 'Personal Site',
+        getInTouch: 'Get in Touch',
+        longerVersion: 'The Longer Version',
+        whyRetrac: 'Why "Retrac"',
+        whyRetracBody:
+          'Retrac is my last name, Carter, backwards. In college, my best friend and I would refer to each other ' +
+          'like this — with reversed first and last names — when we would go out on the weekends, and after being ' +
+          'reminded of this earlier this year, the name stuck.',
+        howBuilt: 'How the Apps Get Built',
+        seeLab: ["See What's in the Lab", 'Shipping and in Progress'],
+        testBuild: ['Test a Build', 'Join the Beta Program'],
+      };
+
 const Placeholder = () => (
   <div className="aspect-[4/5] w-full rounded-[1.25rem] border-4 border-dashed border-zinc-800 light:border-zinc-200 bg-[#0f0f12] light:bg-zinc-50 flex flex-col items-center justify-center gap-3 p-6 text-center">
     <div className="text-5xl" aria-hidden="true">
@@ -133,7 +245,12 @@ const Placeholder = () => (
   </div>
 );
 
-export const About = () => (
+export const About = () => {
+  const { language } = useLanguage();
+  const w = wordsFor(language);
+  const mission = MISSION_IN[language];
+
+  return (
   <main className="relative z-10 px-4 sm:px-6 pt-32 sm:pt-36 pb-20 min-h-screen">
     <div className="max-w-4xl mx-auto">
       <motion.a
@@ -143,7 +260,7 @@ export const About = () => (
         className="inline-flex items-center gap-2 text-sm font-mono font-bold text-zinc-400 light:text-zinc-600 hover:text-white light:hover:text-zinc-900 transition-colors mb-10"
       >
         <ArrowLeft className="w-4 h-4" />
-        Back to Lab
+        {w.back}
       </motion.a>
 
       {/* ── who ── */}
@@ -160,7 +277,7 @@ export const About = () => (
             {FOUNDER_PHOTO ? (
               <img
                 src={FOUNDER_PHOTO}
-                alt={FOUNDER_PHOTO_ALT}
+                alt={w.photoAlt}
                 className="aspect-[4/5] w-full object-cover rounded-[1.25rem] border-4 border-zinc-800 light:border-zinc-200"
               />
             ) : (
@@ -170,13 +287,13 @@ export const About = () => (
 
           <div>
             <div className="text-xs font-mono font-black text-fuchsia-400 light:text-fuchsia-700 uppercase tracking-widest mb-4">
-              {FOUNDER_ROLE}
+              {w.role}
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white light:text-zinc-900 uppercase mb-5 leading-[0.95]">
               {FOUNDER_NAME}
             </h1>
             <p className="text-lg sm:text-xl text-zinc-300 light:text-zinc-700 font-medium leading-relaxed mb-8">
-              {FOUNDER_TAGLINE}
+              {w.tagline}
             </p>
 
             <div className="flex flex-wrap gap-3">
@@ -186,7 +303,7 @@ export const About = () => (
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-zinc-800 light:bg-zinc-100 text-white light:text-zinc-900 font-bold text-sm border-2 border-zinc-700 light:border-zinc-300 hover:border-cyan-400 transition-colors"
               >
-                Personal Site
+                {w.personalSite}
                 <ArrowUpRight className="w-4 h-4" />
               </a>
               <a
@@ -194,7 +311,7 @@ export const About = () => (
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-zinc-800 light:bg-zinc-100 text-white light:text-zinc-900 font-bold text-sm border-2 border-zinc-700 light:border-zinc-300 hover:border-yellow-400 transition-colors"
               >
                 <Mail className="w-4 h-4" />
-                Get in Touch
+                {w.getInTouch}
               </a>
             </div>
           </div>
@@ -212,14 +329,14 @@ export const About = () => (
 
         <div className="relative z-10">
           <div className="text-xs font-mono font-black text-cyan-400 light:text-cyan-700 uppercase tracking-widest mb-6">
-            {MISSION_SHORT}
+            {mission.short}
           </div>
           <p className="text-2xl sm:text-3xl lg:text-4xl font-black text-white light:text-zinc-900 leading-[1.15] tracking-tight">
-            {MISSION[0]}{' '}
-            {MISSION[1]}
+            {mission.lines[0]}{' '}
+            {mission.lines[1]}
           </p>
           <p className="text-lg sm:text-xl text-zinc-400 light:text-zinc-600 font-medium leading-relaxed mt-5 max-w-2xl">
-            {MISSION[2]}
+            {mission.lines[2]}
           </p>
         </div>
       </motion.section>
@@ -234,12 +351,12 @@ export const About = () => (
         >
           <img
             src={MAC_PHOTO}
-            alt={MAC_PHOTO_ALT}
+            alt={w.macPhotoAlt}
             className="w-full h-auto block"
             loading="lazy"
           />
           <figcaption className="px-6 sm:px-8 py-5 text-sm sm:text-base text-zinc-400 light:text-zinc-600 font-medium leading-relaxed border-t-4 border-zinc-800 light:border-zinc-200">
-            {MAC_PHOTO_CAPTION}
+            {w.macPhotoCaption}
           </figcaption>
         </motion.figure>
       ) : null}
@@ -251,11 +368,11 @@ export const About = () => (
         transition={{ duration: 0.55, delay: 0.1 }}
         className="border-4 border-zinc-800 light:border-zinc-200 bg-[#0f0f12] light:bg-zinc-50 rounded-[1.5rem] sm:rounded-[2rem] p-6 sm:p-10 mb-6"
       >
-        <h2 className="text-2xl font-black text-white light:text-zinc-900 mb-6">The Longer Version</h2>
+        <h2 className="text-2xl font-black text-white light:text-zinc-900 mb-6">{w.longerVersion}</h2>
         <div className="space-y-5 text-zinc-300 light:text-zinc-700 font-medium leading-relaxed text-lg">
           {/* hyphens-auto matters here: justified text without it opens rivers
               of white space, and the column is narrow on a phone. It works
-              because index.html sets <html lang="en">. */}
+              because App.tsx sets <html lang> to the page's language. */}
           {/* The opening paragraph gets the 2011 photo, on the left. The closing
               one gets the dog, on the right. Alternating keeps the column from
               looking like a template. */}
@@ -270,21 +387,21 @@ export const About = () => (
               <figure className="m-0">
                 <img
                   src={MAC_2011_PHOTO}
-                  alt={MAC_2011_ALT}
+                  alt={w.mac2011Alt}
                   loading="lazy"
                   width={640}
                   height={480}
                   className="w-full h-auto rounded-[1.25rem] border-4 border-zinc-800 light:border-zinc-200"
                 />
                 <figcaption className="mt-3 text-xs font-mono text-zinc-400 light:text-zinc-600 leading-relaxed">
-                  {MAC_2011_CAPTION}
+                  {w.mac2011Caption}
                 </figcaption>
               </figure>
             ) : null}
-            <p className="text-justify hyphens-auto">{FOUNDER_BIO[0]}</p>
+            <p className="text-justify hyphens-auto">{w.bio[0]}</p>
           </div>
 
-          {FOUNDER_BIO.slice(1, -1).map((paragraph, index) => (
+          {w.bio.slice(1, -1).map((paragraph, index) => (
             <p key={index} className="text-justify hyphens-auto">
               {paragraph}
             </p>
@@ -300,12 +417,12 @@ export const About = () => (
             }
           >
             <p className="text-justify hyphens-auto">
-              {FOUNDER_BIO[FOUNDER_BIO.length - 1]}
+              {w.bio[w.bio.length - 1]}
             </p>
             {LIFE_PHOTO ? (
               <img
                 src={LIFE_PHOTO}
-                alt={LIFE_PHOTO_ALT}
+                alt={w.lifePhotoAlt}
                 loading="lazy"
                 width={800}
                 height={1067}
@@ -317,14 +434,14 @@ export const About = () => (
       </motion.section>
 
       {/* ── credentials, scannable ── */}
-      {CREDENTIALS.length ? (
+      {w.credentials.length ? (
         <motion.section
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.14 }}
           className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6"
         >
-          {CREDENTIALS.map((item) => (
+          {w.credentials.map((item) => (
             <div
               key={item.label}
               className="border-2 border-zinc-800 light:border-zinc-200 bg-zinc-900 light:bg-white rounded-2xl px-5 py-4"
@@ -343,25 +460,23 @@ export const About = () => (
         transition={{ duration: 0.55, delay: 0.16 }}
         className="border-4 border-zinc-800 light:border-zinc-200 bg-zinc-900 light:bg-white rounded-[1.5rem] sm:rounded-[2rem] p-6 sm:p-10 mb-6"
       >
-        <h2 className="text-2xl font-black text-white light:text-zinc-900 mb-4">Why "Retrac"</h2>
+        <h2 className="text-2xl font-black text-white light:text-zinc-900 mb-4">{w.whyRetrac}</h2>
         <p className="text-zinc-300 light:text-zinc-700 font-medium leading-relaxed text-lg">
-          Retrac is my last name, Carter, backwards. In college, my best friend and I would refer to each other like
-            this — with reversed first and last names — when we would go out on the weekends, and after being reminded
-            of this earlier this year, the name stuck.
+          {w.whyRetracBody}
         </p>
       </motion.section>
 
       {/* ── how the apps are built ── */}
-      {PRINCIPLES.length ? (
+      {w.principles.length ? (
         <motion.section
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.22 }}
           className="border-4 border-zinc-800 light:border-zinc-200 bg-zinc-900 light:bg-white rounded-[1.5rem] sm:rounded-[2rem] p-6 sm:p-10 mb-6"
         >
-          <h2 className="text-2xl font-black text-white light:text-zinc-900 mb-8">How the Apps Get Built</h2>
+          <h2 className="text-2xl font-black text-white light:text-zinc-900 mb-8">{w.howBuilt}</h2>
           <div className="space-y-8">
-            {PRINCIPLES.map((principle, index) => (
+            {w.principles.map((principle, index) => (
               <div key={principle.title} className="flex gap-5">
                 <span className="font-mono font-black text-fuchsia-400 light:text-fuchsia-700 shrink-0 pt-1">
                   {String(index + 1).padStart(2, '0')}
@@ -388,8 +503,8 @@ export const About = () => (
           className="flex items-center justify-between gap-4 border-2 border-zinc-800 light:border-zinc-200 bg-zinc-900 light:bg-white rounded-2xl p-6 hover:border-white light:hover:border-zinc-900 transition-colors"
         >
           <div>
-            <div className="font-black text-white light:text-zinc-900 text-lg">See What's in the Lab</div>
-            <div className="text-sm text-zinc-400 light:text-zinc-600 font-mono font-bold">Shipping and in Progress</div>
+            <div className="font-black text-white light:text-zinc-900 text-lg">{w.seeLab[0]}</div>
+            <div className="text-sm text-zinc-400 light:text-zinc-600 font-mono font-bold">{w.seeLab[1]}</div>
           </div>
           <ArrowUpRight className="w-5 h-5 text-zinc-400 light:text-zinc-600 shrink-0" />
         </a>
@@ -398,12 +513,13 @@ export const About = () => (
           className="flex items-center justify-between gap-4 border-2 border-zinc-800 light:border-zinc-200 bg-zinc-900 light:bg-white rounded-2xl p-6 hover:border-cyan-400 transition-colors"
         >
           <div>
-            <div className="font-black text-white light:text-zinc-900 text-lg">Test a Build</div>
-            <div className="text-sm text-zinc-400 light:text-zinc-600 font-mono font-bold">Join the Beta Program</div>
+            <div className="font-black text-white light:text-zinc-900 text-lg">{w.testBuild[0]}</div>
+            <div className="text-sm text-zinc-400 light:text-zinc-600 font-mono font-bold">{w.testBuild[1]}</div>
           </div>
           <ArrowUpRight className="w-5 h-5 text-zinc-400 light:text-zinc-600 shrink-0" />
         </a>
       </motion.section>
     </div>
   </main>
-);
+  );
+};

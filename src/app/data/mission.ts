@@ -8,8 +8,7 @@
    fact only to somebody who has already decided to care. Lead with it and you
    have answered a question nobody asked yet.
 
-   The homepage shows it in the visitor's language (MISSION_IN, below); the
-   About page is English only for now and uses the English exports. */
+   Both pages show it in the visitor's language (MISSION_IN, below). */
 
 import type { Language } from './languages';
 

@@ -887,8 +887,8 @@ announces a project, in any language.
 Every page is getting Spanish (Jarred, November 29, 2026). Until a page has
 it, it is wrapped in `EnglishOnly`, in `App.tsx`: in Spanish it keeps the
 Spanish menu bar and footer, shows a line saying the page is only available
-in English, and is marked as English. Still English: the About page, lab
-notes, and every privacy policy and terms page.
+in English, and is marked as English. Still English: lab notes and every
+privacy policy and terms page.
 
 **A page with Spanish** keeps its words for both languages in a `COPY` object
 at the top of its file, keyed by language, so its layout is written once (the
@@ -1212,6 +1212,12 @@ const FOUNDER_TAGLINE  = '...';  // one or two sentences under your name
 const FOUNDER_BIO      = [...];  // one string per paragraph
 const PRINCIPLES       = [...];  // the "How the apps get built" list
 ```
+
+**The Spanish is in `ES`, just below that block,** one for one with the
+English: the tagline, each bio paragraph, the alt text and captions, the
+credentials, and the principles. Change an English constant, and change its
+Spanish in the same commit. The mission comes from `mission.ts` in both
+languages.
 
 ### Adding Your Photo
 
