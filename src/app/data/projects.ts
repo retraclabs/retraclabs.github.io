@@ -540,7 +540,7 @@ export const projects: Project[] = [
       'one-time lifetime purchase. The app is in English and Spanish, and locks with Touch ID or Face ID.',
     highlights: [
       'No network access, and on the Mac you can verify it: the app ships without the network entitlement, so it cannot upload your audio. Check it yourself in Terminal.',
-      'Accurate on real recordings: on a 64-minute, two-person session it captured the same content as MacWhisper, keeping hesitations and false starts rather than smoothing them away.',
+      'Accurate on real recordings: on a 64-minute, two-person conversation it captured the same content as MacWhisper, keeping hesitations and false starts rather than smoothing them away.',
       'Live, for the room or the call: words appear as people speak, and on the Mac a call on headphones puts both sides in one transcript. The recording stays on your device so you can check any line against it.',
       'A free tier that\'s actually complete: transcription, editing, playback, the lock, every look, and export to plain text, timestamped text, JSON, or the recording itself are free. JSON carries everything, so your work is never locked in.',
     ],

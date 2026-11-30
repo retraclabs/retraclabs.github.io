@@ -119,7 +119,7 @@ export const PROJECTS_ES: Record<string, ProjectTranslation> = {
       'exportación con formato, como suscripción o como compra única de por vida.',
     highlights: [
       'Sin acceso a la red, y en la Mac puedes comprobarlo: la app no tiene el permiso de red, así que no puede subir tu audio. Verifícalo en Terminal.',
-      'Precisa con grabaciones reales: en una sesión de 64 minutos entre dos personas capturó el mismo contenido que MacWhisper, y conservó las vacilaciones y los arranques en falso en lugar de suavizarlos.',
+      'Precisa con grabaciones reales: en una conversación de 64 minutos entre dos personas capturó el mismo contenido que MacWhisper, y conservó las vacilaciones y los arranques en falso en lugar de suavizarlos.',
       'En vivo, para la sala o la llamada: las palabras aparecen mientras la gente habla, y en la Mac una llamada con audífonos pone ambos lados en una sola transcripción. La grabación se queda en tu dispositivo para que puedas cotejar cualquier línea con ella.',
       'Una versión gratuita de verdad completa: la transcripción, la edición, la reproducción y la exportación a texto sin formato, texto con marcas de tiempo y JSON son gratis. El JSON lo lleva todo, así que tu trabajo nunca queda atrapado.',
     ],
@@ -185,7 +185,7 @@ export const PROJECTS_ES: Record<string, ProjectTranslation> = {
           'como compra única de por vida. La app está en español y en inglés, y se bloquea con Touch ID o Face ID.',
         highlights: [
           'Sin acceso a la red, y en la Mac puedes comprobarlo: la app no tiene el permiso de red, así que no puede subir tu audio. Verifícalo en Terminal.',
-          'Precisa con grabaciones reales: en una sesión de 64 minutos entre dos personas capturó el mismo contenido que MacWhisper, y conservó las vacilaciones y los arranques en falso en lugar de suavizarlos.',
+          'Precisa con grabaciones reales: en una conversación de 64 minutos entre dos personas capturó el mismo contenido que MacWhisper, y conservó las vacilaciones y los arranques en falso en lugar de suavizarlos.',
           'En vivo, para la sala o la llamada: las palabras aparecen mientras la gente habla, y en la Mac una llamada con audífonos pone ambos lados en una sola transcripción. La grabación se queda en tu dispositivo para que puedas cotejar cualquier línea con ella.',
           'Una versión gratuita de verdad completa: la transcripción, la edición, la reproducción, el bloqueo, todos los estilos y la exportación a texto sin formato, texto con marcas de tiempo, JSON o la grabación misma son gratis. El JSON lo lleva todo, así que tu trabajo nunca queda atrapado.',
         ],
@@ -219,7 +219,7 @@ export const PROJECTS_ES: Record<string, ProjectTranslation> = {
           'como compra única de por vida. La app está en español y en inglés, y se bloquea con Touch ID o Face ID.',
         highlights: [
           'Sin acceso a la red, y en la Mac puedes comprobarlo: la app no tiene el permiso de red, así que no puede subir tu audio. Verifícalo en Terminal.',
-          'Precisa con grabaciones reales: en una sesión de 64 minutos entre dos personas capturó el mismo contenido que MacWhisper, y conservó las vacilaciones y los arranques en falso en lugar de suavizarlos.',
+          'Precisa con grabaciones reales: en una conversación de 64 minutos entre dos personas capturó el mismo contenido que MacWhisper, y conservó las vacilaciones y los arranques en falso en lugar de suavizarlos.',
           'En vivo, para la sala o la llamada: las palabras aparecen mientras la gente habla, y en la Mac una llamada con audífonos pone ambos lados en una sola transcripción. La grabación se queda en tu dispositivo para que puedas cotejar cualquier línea con ella.',
           'Una versión gratuita de verdad completa: la transcripción, la edición, la reproducción, el bloqueo, todos los estilos y la exportación a texto sin formato, texto con marcas de tiempo, JSON o la grabación misma son gratis. El JSON lo lleva todo, así que tu trabajo nunca queda atrapado.',
         ],
@@ -258,7 +258,7 @@ export const PROJECTS_ES: Record<string, ProjectTranslation> = {
           'como compra única de por vida. La app está en español y en inglés, y se bloquea con Touch ID o Face ID.',
         highlights: [
           'Sin acceso a la red, y en la Mac puedes comprobarlo: la app no tiene el permiso de red, así que no puede subir tu audio. Verifícalo en Terminal.',
-          'Precisa con grabaciones reales: en una sesión de 64 minutos entre dos personas capturó el mismo contenido que MacWhisper, y conservó las vacilaciones y los arranques en falso en lugar de suavizarlos.',
+          'Precisa con grabaciones reales: en una conversación de 64 minutos entre dos personas capturó el mismo contenido que MacWhisper, y conservó las vacilaciones y los arranques en falso en lugar de suavizarlos.',
           'En vivo, para la sala o la llamada: las palabras aparecen mientras la gente habla, y en la Mac una llamada con audífonos pone ambos lados en una sola transcripción. La grabación se queda en tu dispositivo para que puedas cotejar cualquier línea con ella.',
           'Una versión gratuita de verdad completa: la transcripción, la edición, la reproducción, el bloqueo, todos los estilos y la exportación a texto sin formato, texto con marcas de tiempo, JSON o la grabación misma son gratis. El JSON lo lleva todo, así que tu trabajo nunca queda atrapado.',
         ],
@@ -294,7 +294,7 @@ export const PROJECTS_ES: Record<string, ProjectTranslation> = {
           'como compra única de por vida. La app está en español y en inglés, y se bloquea con Touch ID o Face ID.',
         highlights: [
           'Sin acceso a la red, y en la Mac puedes comprobarlo: la app no tiene el permiso de red, así que no puede subir tu audio. Verifícalo en Terminal.',
-          'Precisa con grabaciones reales: en una sesión de 64 minutos entre dos personas capturó el mismo contenido que MacWhisper, y conservó las vacilaciones y los arranques en falso en lugar de suavizarlos.',
+          'Precisa con grabaciones reales: en una conversación de 64 minutos entre dos personas capturó el mismo contenido que MacWhisper, y conservó las vacilaciones y los arranques en falso en lugar de suavizarlos.',
           'En vivo, para la sala o la llamada: las palabras aparecen mientras la gente habla, y en la Mac una llamada con audífonos pone ambos lados en una sola transcripción. La grabación se queda en tu dispositivo para que puedas cotejar cualquier línea con ella.',
           'Una versión gratuita de verdad completa: la transcripción, la edición, la reproducción, el bloqueo, todos los estilos y la exportación a texto sin formato, texto con marcas de tiempo, JSON o la grabación misma son gratis. El JSON lo lleva todo, así que tu trabajo nunca queda atrapado.',
         ],

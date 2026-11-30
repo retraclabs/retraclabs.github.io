@@ -35,10 +35,10 @@ export const WhyNotWhisper = () => (
       </p>
     </Section>
 
-    <Section title="Result 1: A 64-Minute Session">
+    <Section title="Result 1: A 64-Minute Conversation">
       <BarChart
         title="Words Captured"
-        qualifier="64-minute session"
+        qualifier="64-minute conversation"
         bars={[
           { label: 'Apunte', value: 8622, display: '8,622 words', tone: 'product' },
           { label: 'MacWhisper', value: 8359, display: '8,359 words' },
@@ -47,7 +47,7 @@ export const WhyNotWhisper = () => (
           'Apunte captured 3.1% more of what was said.',
           'Only 2.0% of the reference was missing from Apunte’s transcript.',
         ]}
-        caption="Content capture, 8,128-word session. Higher is better."
+        caption="Content capture, 8,128-word conversation. Higher is better."
       />
       <p>
         Apunte captured <Win>3.1% more</Win> than the Whisper-based reference, and missed
