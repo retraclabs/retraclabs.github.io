@@ -321,17 +321,17 @@ shipped apps as the reward at the end of the scroll.
 Current order, top to bottom:
 
 ```text
-Get On The Rug™     (Beta Testing)      announced, in TestFlight, a full-width row
-Hash Drop           (In Development) ─┐
-Project Deacon      (Testing)         │ newest work; only Hash Drop announced
+Hash Drop           (In Development) ─┐ announced, a full-width row
+Project Deacon      (Testing)         │ newest work, codenames only
 Project Cobra       (In Development) ─┘
-Apunte              (Available)      ─┐
+Get On The Rug™     (Available)      ─┐ shipped December 2, 2026
+Apunte              (Available)       │
 Retazo              (Available)       │ shipped, downloadable
 Amparo              (Available)      ─┘
 ```
 
-A newly shipped app joins the top of the shipped group, as Apunte did: it sits
-directly above the apps that shipped before it.
+A newly shipped app joins the top of the shipped group, as Apunte and then Get
+On The Rug did: it sits directly above the apps that shipped before it.
 
 To put a new experiment at the very top, paste its block above `get-on-the-rug`.
 To retire something to the bottom, move its block below `amparo`.
@@ -360,9 +360,9 @@ six:
 'third'       = 2   pairs with 'two-thirds'
 ```
 
-Get On The Rug is `'full'`, a row of its own. Hash Drop, Deacon, Cobra, and
-Apunte are all `'half'`, so they sit two-by-two. Retazo (`'third'`) and Amparo
-(`'two-thirds'`) share the bottom row. If a row looks lopsided after a reorder,
+Hash Drop is `'full'`, a row of its own at the top. Deacon and Cobra are
+`'half'` and share the next row, and so do Get On The Rug and Apunte. Retazo
+(`'third'`) and Amparo (`'two-thirds'`) share the bottom row. If a row looks lopsided after a reorder,
 the spans of that row no longer add to six.
 
 ## Hiding a Project Until It Ships

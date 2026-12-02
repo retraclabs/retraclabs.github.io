@@ -57,7 +57,7 @@ export const PROJECTS_ES: Record<string, ProjectTranslation> = {
       'La app no abre conexiones a internet por sí sola, no pide cuenta y no tiene analíticas; Apple se encarga de ' +
       'las compras. Los tres primeros usos en cada teléfono son gratis, sean conversaciones o Noches de Alfombra, y ' +
       'Premium desbloquea el resto, con un plan anual o una compra única de por vida. En inglés y en español. ' +
-      'Buscamos testers para la beta. Su propio sitio es getontherug.co.\n\n' +
+      'Su propio sitio es getontherug.co.\n\n' +
       'Get On The Rug no es terapia, orientación psicológica ni atención en crisis. Si en algún momento no te ' +
       'sientes a salvo, detente y busca ayuda. Get On The Rug™ es una marca comercial de Thomas Brad Murphy.',
     highlights: [
@@ -65,10 +65,8 @@ export const PROJECTS_ES: Record<string, ProjectTranslation> = {
       'Un teléfono, dos o todo un grupo: un teléfono sobre la alfombra entre los dos, dos teléfonos unidos por un código de cuatro caracteres (se conectan directamente por Wi-Fi, con la conexión cifrada y sin ningún servidor de por medio) o un teléfono que pasa de mano en mano en la Noche de Alfombra.',
       'Sin servidores, sin cuenta: la app no abre conexiones a internet por sí sola, no tiene analíticas y nunca graba lo que se dice en voz alta. Apple se encarga de las compras.',
     ],
-    nextSteps: [
-      'Reunir los comentarios de quienes la prueban en TestFlight, con un teléfono y con dos',
-      'Lanzarla en el App Store en inglés y en español, gratis para probar, con Premium como plan anual o compra única de por vida',
-    ],
+    price: 'Gratis para probar, con Premium como plan anual o compra única de por vida',
+    requires: 'iOS 17 o posterior',
   },
 
   'hash-drop': {

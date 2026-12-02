@@ -259,15 +259,106 @@ export type ProjectAccent = 'pink' | 'cyan' | 'emerald' | 'sky' | 'purple' | 'gr
    ────────────────────────────────────────────────────────────────────────────── */
 export const projects: Project[] = [
   {
+    slug: 'hash-drop',
+    name: 'Hash Drop',
+    platform: 'macOS',
+    status: 'In Development',
+    accent: 'green',
+    accentText: 'text-green-400',
+    icon: Hash,
+    appIcon: hashDropIcon,
+    span: 'full',
+    teaser: 'Proves a download is exactly what its publisher released, checking hashes, signatures, and notarization on your Mac.',
+    summary:
+      'Know the file you have is the file you meant to get. No uploads, no account, no network.',
+    description:
+      'Hash Drop checks that a download is exactly what its publisher released. Drop in a file, paste the hash ' +
+      'from the publisher\'s site, and get a plain Match or No Match. It reads checksum lists like SHA256SUMS, and it ' +
+      'spots a “PDF” that is really a program. Hash Drop Pro verifies PGP, minisign, and SSH signatures, shows who ' +
+      'signed an app and whether Apple notarized it, and checks new downloads as they land.\n\n' +
+      'It ships without the outgoing-network entitlement, so the app\'s own code cannot open a network connection. ' +
+      'You don\'t have to take that on faith: inspect the signed app yourself with codesign. Verifying files is ' +
+      'free, and Pro is a one-time purchase with no subscription. Looking for beta testers.',
+    highlights: [
+      'A plain answer: paste the publisher\'s hash and get Match or No Match, with MD5, SHA-1, SHA-256, SHA-512, and SHA-3.',
+      'Proof of who made it: signed checksum lists (PGP, minisign, and SSH), code signatures, and notarization, all checked on your Mac.',
+      'No network access, verifiable: the app ships without the network entitlement, so it cannot upload your files. Check it yourself in Terminal.',
+    ],
+    nextSteps: [
+      'Gather feedback from beta testers, especially on any verdict that reads as unclear',
+      'Tune Downloads Guard and Folder Monitor notifications around how testers use them',
+      'Launch on the Mac App Store, free with a one-time Pro upgrade',
+    ],
+  },
+  {
+    slug: 'project-deacon',
+    name: 'Project Deacon',
+    platform: 'macOS',
+    status: 'Testing',
+    accent: 'purple',
+    accentText: 'text-purple-400',
+    icon: Zap,
+    span: 'half',
+    teaser: 'Sets up your Mac for each part of your day, opening the apps, files, and links you need and hiding the rest.',
+    /* summary: 'Stage your Mac for what comes next, in one click.',
+    description:
+      'Ambient Desk saves each part of your day as a desk: the apps, files, folders, and links it needs. ' +
+      'Stage one and it opens what you need, hides everything else, arranges your windows, and sets your audio. ' +
+      'Un-stage it and your previous apps come back. Everything stays on your Mac. Now in beta and looking for early testers.',
+    highlights: [
+      'Opens what a desk needs, hides the rest, and arranges your windows side by side',
+      'Stages itself at a set time, before a calendar event, or when a Focus turns on',
+      'Local-first: no account, no analytics, and no network access',
+    ],
+    nextSteps: [
+      'Gather feedback from beta testers on staging and window arrangement',
+      'Refine first-run setup around how testers actually get started',
+      'Launch on the Mac App Store as a one-time purchase',
+    ], */
+  },
+  {
+    slug: 'project-cobra',
+    name: 'Project Cobra',
+    platform: 'macOS',
+    status: 'In Development',
+    accent: 'emerald',
+    accentText: 'text-emerald-400',
+    icon: Mic,
+    span: 'half',
+    teaser: 'Private session notes for clinicians, drafted on your Mac.',
+    /* summary: 'Private, on-device session notes for therapists where nothing ever leaves your Mac.',
+    description:
+      'Fiel records a therapy session (with consent), transcribes it, and drafts a progress note ' +
+      'in the clinician\'s own template — using on-device AI, entirely on their Mac. ' +
+      'There is no server, no account, and no analytics.\n\n' +
+      'The privacy claim is not a policy promise. It is an architectural fact: Fiel ships without ' +
+      'any network entitlement, which means it cannot transmit data. You can verify this yourself ' +
+      'on the shipped binary (`codesign -d --entitlements`). There is no server to breach because ' +
+      'there is no server.\n\n' +
+      'Every note is a visible draft you review, edit, and sign. Every drafted sentence is linked ' +
+      'to the transcript span that supports it — so you always know where it came from. ' +
+      'Fiel structures what was said; you author the note.',
+    highlights: [
+      'On-device transcription and note drafting — no server, no account, no network permission',
+      'Grounded notes: every sentence cites the transcript; you review and sign every word',
+      'Built for EMDR and therapy documentation workflows',
+    ],
+    nextSteps: [
+      'TestFlight beta with a small group of EMDR clinicians',
+      'Refine note templates and transcript-to-note citation linking',
+      'Validate the full session-to-signed-note workflow in real clinical use',
+    ], */
+  },
+  {
     slug: 'get-on-the-rug',
     name: 'Get On The Rug',
     platform: 'iOS',
-    status: 'Beta Testing',
+    status: 'Available',
     accent: 'orange',
     accentText: 'text-orange-400',
     icon: MessagesSquare,
     appIcon: getOnTheRugIcon,
-    span: 'full',
+    span: 'half',
     teaser: 'A guided way for two people to have a hard conversation, one turn at a time.',
     // Its own site's privacy page has a contact form.
     contactUrl: 'https://getontherug.co/privacy',
@@ -290,7 +381,7 @@ export const projects: Project[] = [
       'over Wi-Fi, with no server in between, and the link between them is encrypted. The app makes ' +
       'no internet connections of its own and has no account and no analytics; purchases are handled by Apple. ' +
       'The first three uses on each phone are free, conversations and Rug Nights alike, and Premium unlocks the ' +
-      'rest, as a yearly plan or a one-time lifetime purchase. In English and Spanish. Looking for beta testers. ' +
+      'rest, as a yearly plan or a one-time lifetime purchase. In English and Spanish. ' +
       'Its own site is getontherug.co.\n\n' +
       'Get On The Rug isn\'t therapy, counseling, or crisis support. If you ever feel unsafe, stop and get help. ' +
       'Get On The Rug™ is a trademark of Thomas Brad Murphy.',
@@ -299,10 +390,11 @@ export const projects: Project[] = [
       'One phone, two, or a whole room: lay one phone flat between you, join two phones with a four-character code (they link directly over Wi-Fi, encrypted, with no server in between), or pass one phone around for Rug Night.',
       'No servers, no account: the app makes no internet connections of its own, has no analytics, and never records what anyone says aloud. Purchases are handled by Apple.',
     ],
-    nextSteps: [
-      'Gather feedback from TestFlight testers, on one phone and on two',
-      'Launch on the App Store in English and Spanish, free to try, with Premium as a yearly plan or a lifetime unlock',
-    ],
+    // Released December 2, 2026. The link has no country in it, so Apple opens
+    // each visitor's own storefront (Spanish in Mexico and Spain).
+    appStoreUrl: 'https://apps.apple.com/app/id6825769885',
+    price: 'Free to try, with Premium as a yearly plan or a one-time lifetime purchase',
+    requires: 'iOS 17 or later',
     // The app in English and in Spanish (both languages arrive with the first
     // App Store release), captured 2026-11-29 with invented people only.
     languageSince: { es: '1.0' },
@@ -420,97 +512,6 @@ export const projects: Project[] = [
         height: 1600,
       },
     ],
-  },
-  {
-    slug: 'hash-drop',
-    name: 'Hash Drop',
-    platform: 'macOS',
-    status: 'In Development',
-    accent: 'green',
-    accentText: 'text-green-400',
-    icon: Hash,
-    appIcon: hashDropIcon,
-    span: 'half',
-    teaser: 'Proves a download is exactly what its publisher released, checking hashes, signatures, and notarization on your Mac.',
-    summary:
-      'Know the file you have is the file you meant to get. No uploads, no account, no network.',
-    description:
-      'Hash Drop checks that a download is exactly what its publisher released. Drop in a file, paste the hash ' +
-      'from the publisher\'s site, and get a plain Match or No Match. It reads checksum lists like SHA256SUMS, and it ' +
-      'spots a “PDF” that is really a program. Hash Drop Pro verifies PGP, minisign, and SSH signatures, shows who ' +
-      'signed an app and whether Apple notarized it, and checks new downloads as they land.\n\n' +
-      'It ships without the outgoing-network entitlement, so the app\'s own code cannot open a network connection. ' +
-      'You don\'t have to take that on faith: inspect the signed app yourself with codesign. Verifying files is ' +
-      'free, and Pro is a one-time purchase with no subscription. Looking for beta testers.',
-    highlights: [
-      'A plain answer: paste the publisher\'s hash and get Match or No Match, with MD5, SHA-1, SHA-256, SHA-512, and SHA-3.',
-      'Proof of who made it: signed checksum lists (PGP, minisign, and SSH), code signatures, and notarization, all checked on your Mac.',
-      'No network access, verifiable: the app ships without the network entitlement, so it cannot upload your files. Check it yourself in Terminal.',
-    ],
-    nextSteps: [
-      'Gather feedback from beta testers, especially on any verdict that reads as unclear',
-      'Tune Downloads Guard and Folder Monitor notifications around how testers use them',
-      'Launch on the Mac App Store, free with a one-time Pro upgrade',
-    ],
-  },
-  {
-    slug: 'project-deacon',
-    name: 'Project Deacon',
-    platform: 'macOS',
-    status: 'Testing',
-    accent: 'purple',
-    accentText: 'text-purple-400',
-    icon: Zap,
-    span: 'half',
-    teaser: 'Sets up your Mac for each part of your day, opening the apps, files, and links you need and hiding the rest.',
-    /* summary: 'Stage your Mac for what comes next, in one click.',
-    description:
-      'Ambient Desk saves each part of your day as a desk: the apps, files, folders, and links it needs. ' +
-      'Stage one and it opens what you need, hides everything else, arranges your windows, and sets your audio. ' +
-      'Un-stage it and your previous apps come back. Everything stays on your Mac. Now in beta and looking for early testers.',
-    highlights: [
-      'Opens what a desk needs, hides the rest, and arranges your windows side by side',
-      'Stages itself at a set time, before a calendar event, or when a Focus turns on',
-      'Local-first: no account, no analytics, and no network access',
-    ],
-    nextSteps: [
-      'Gather feedback from beta testers on staging and window arrangement',
-      'Refine first-run setup around how testers actually get started',
-      'Launch on the Mac App Store as a one-time purchase',
-    ], */
-  },
-  {
-    slug: 'project-cobra',
-    name: 'Project Cobra',
-    platform: 'macOS',
-    status: 'In Development',
-    accent: 'emerald',
-    accentText: 'text-emerald-400',
-    icon: Mic,
-    span: 'half',
-    teaser: 'Private session notes for clinicians, drafted on your Mac.',
-    /* summary: 'Private, on-device session notes for therapists where nothing ever leaves your Mac.',
-    description:
-      'Fiel records a therapy session (with consent), transcribes it, and drafts a progress note ' +
-      'in the clinician\'s own template — using on-device AI, entirely on their Mac. ' +
-      'There is no server, no account, and no analytics.\n\n' +
-      'The privacy claim is not a policy promise. It is an architectural fact: Fiel ships without ' +
-      'any network entitlement, which means it cannot transmit data. You can verify this yourself ' +
-      'on the shipped binary (`codesign -d --entitlements`). There is no server to breach because ' +
-      'there is no server.\n\n' +
-      'Every note is a visible draft you review, edit, and sign. Every drafted sentence is linked ' +
-      'to the transcript span that supports it — so you always know where it came from. ' +
-      'Fiel structures what was said; you author the note.',
-    highlights: [
-      'On-device transcription and note drafting — no server, no account, no network permission',
-      'Grounded notes: every sentence cites the transcript; you review and sign every word',
-      'Built for EMDR and therapy documentation workflows',
-    ],
-    nextSteps: [
-      'TestFlight beta with a small group of EMDR clinicians',
-      'Refine note templates and transcript-to-note citation linking',
-      'Validate the full session-to-signed-note workflow in real clinical use',
-    ], */
   },
   {
     slug: 'apunte',
