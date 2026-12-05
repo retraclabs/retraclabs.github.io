@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Github, Mail } from 'lucide-react';
+import { Github, Instagram, Mail } from 'lucide-react';
 import JMCLogo from './JMCLogo';
 import { useStrings } from '../i18n/context';
 
@@ -21,6 +21,7 @@ export const Footer = () => {
                   {[
                       { icon: JMCLogo, href: "https://jarredmcarter.com", color: "hover:bg-cyan-400 hover:text-black", border: "hover:border-cyan-400", label: "Jarred M. Carter" },
                       { icon: Github, href: "https://github.com/retraclabs", color: "hover:bg-white light:hover:bg-zinc-900 hover:text-black light:hover:text-white", border: "hover:border-white light:hover:border-zinc-900", label: "GitHub" },
+                      { icon: Instagram, href: "https://www.instagram.com/retraclabs/", color: "hover:bg-fuchsia-400 hover:text-black", border: "hover:border-fuchsia-400", label: "Instagram" },
                       { icon: Mail, href: "mailto:retrac.labs@gmail.com", color: "hover:bg-yellow-400 hover:text-black", border: "hover:border-yellow-400", label: t.footer.email }
                   ].map((social, i) => {
                       const Icon = social.icon;
