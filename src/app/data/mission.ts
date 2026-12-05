@@ -27,7 +27,7 @@ export const MISSION = [
  *  a place, just not the first one: how the apps feel matters less on first
  *  contact than what they refuse to do. */
 export const CRAFT_LINE =
-  'Playful, powerful, and precise experiences for the Apple ecosystem. Currently experimenting in the laboratory.';
+  'Powerful and precise experiences for the Apple ecosystem. Currently experimenting in the laboratory.';
 
 /** The same three tiers in each language the homepage offers. Spanish keeps
  *  the order and the weight: the stake, then the proof, then the closer. */
@@ -41,7 +41,7 @@ export const MISSION_IN: Record<Language, { short: string; lines: string[]; craf
       'No porque prometamos no mirar, sino porque las apps salen sin ninguna forma de que podamos hacerlo.',
     ],
     craft:
-      'Experiencias divertidas, potentes y precisas para el ecosistema de Apple. Por ahora, experimentando en el laboratorio.',
+      'Experiencias potentes y precisas para el ecosistema de Apple. Por ahora, experimentando en el laboratorio.',
   },
 };
 
