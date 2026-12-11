@@ -81,7 +81,8 @@ The browser entry shell. You rarely edit this. It contains:
 ```
 
 It also holds the "Loading Slowly?" card, which offers the light version of
-the homepage when the app is slow to arrive. See "The Light Version" below.
+the homepage when the app is slow to arrive, and a card that shows in the
+app's place when JavaScript is off. See "The Light Version" below.
 
 ### `src/main.tsx`
 
@@ -866,6 +867,7 @@ rest of App.tsx compares against `#/about`, never `#/es/about`.
 | A lab note | its `translations` in `src/app/labNotes/index.ts`, and its `.es.tsx` beside the English |
 | The light version of the homepage | `src/app/i18n/strings.ts` (`light`), with everything else from the rows above |
 | The "Loading Slowly?" card | `index.html`: English in the card, Spanish in the script after it |
+| The card for browsers with JavaScript off | `index.html`, in its `<noscript>`: English, with one line of Spanish |
 
 Components read the language with `useLanguage()` and the interface text with
 `useStrings()`, both from `src/app/i18n/context.tsx`.
@@ -975,9 +977,9 @@ A plain, fast copy of the homepage for connections too slow for the app:
 `/light/` in English and `/light/es/` in Spanish. It has the mission, the
 shipped apps with their App Store links, and what's still in the lab, in
 under 20 KB with its icons and pixel font. The full homepage is about
-260 KB. It follows the device's light or dark setting, has its own theme
-switch, and shares the full site's saved choice, so picking a theme on one
-carries to the other.
+260 KB. Like the full site, it follows the device's light or dark setting
+until the visitor picks a theme, and the two share that choice, so picking a
+theme on one carries to the other.
 
 **The prompt.** `index.html` holds a small card, "Loading Slowly?", that
 offers the light version when the app still hasn't drawn anything three
@@ -987,11 +989,21 @@ the page and waits on nothing; only its pixel font loads separately, and only
 if the card appears. It opens the light page in the visitor's language,
 chosen the way the site chooses (the address, then the saved choice, then the
 browser's), and, from an app's page, scrolled to that app. It's light or dark
-by the visitor's saved theme, or the device's setting when there is none.
+with the page, which the script at the top of `index.html` has already
+decided.
 
 To see it on demand, add `?light-prompt` to the address:
 `https://retraclabs.co/?light-prompt`. It then stays up even after the app
 draws.
+
+**Without JavaScript.** The app can't run at all, so `index.html` shows a
+card in its place, inside `<noscript>`, with a link to the light version,
+which needs no JavaScript. With no script to choose a language, it's in
+English with one line of Spanish linking to `/light/es/`, and with no script
+to set the theme class, CSS in its own `<noscript>` in the head makes the
+page and the card follow the device's setting. It shares the prompt's styles
+(the `pix-` classes). To see it, turn JavaScript off in the browser's
+settings and load the homepage.
 
 **How the pages are built.** `src/light/page.ts` renders both from the
 homepage's own data: `projects.ts`, `projects.es.ts`, `mission.ts`,
@@ -1793,12 +1805,16 @@ would have expired anyway.
 
 ## Light Mode
 
-The site is **dark by default for everyone**, and light is something a reader
-opts into with the sun icon in the menu bar. It does not follow the operating
-system's appearance setting, on purpose: the dark version is the brand.
+The site follows the **device's light or dark setting**, live (a phone that
+turns dark at sunset takes the site with it), until the reader picks a theme
+with the sun or moon in the menu bar. From then on it keeps their choice, on
+every page and visit, and on the light version too. Picking the theme the
+device already uses forgets the choice, so the site follows the device again.
+Until December 11, 2026, the site was dark for everyone who hadn't picked
+light; Jarred changed that.
 
 ```text
-src/app/theme.ts                    reading, applying, and storing the choice
+src/app/theme.ts                    the choice, the device's setting, and following it
 src/app/components/ThemeToggle.tsx  the button in the menu bar
 src/styles/tailwind.css             where the `light:` variant is defined
 index.html                          sets the class before React mounts
@@ -1812,8 +1828,8 @@ Dark is the **unprefixed** palette, and light is an override:
 className="bg-zinc-900 light:bg-white"
 ```
 
-That reads as "dark normally, white when asked", which matches the intent and
-meant the whole site did not have to be rewritten light-first. The variant is
+That reads as "dark, or white in light mode", and meant the whole site did
+not have to be rewritten light-first. The variant is
 one line in `tailwind.css`:
 
 ```css
@@ -1821,9 +1837,10 @@ one line in `tailwind.css`:
 ```
 
 The class goes on `<html>`. An inline script at the top of `index.html` puts it
-there **before React loads**, so somebody who chose light never sees a flash of
-dark first. That script reads the same localStorage key as `theme.ts`; if you
-change the key, change both.
+there **before React loads**, so nobody sees a flash of the wrong theme first.
+That script reads the same localStorage key as `theme.ts` and asks the device
+the same way (`currentTheme()`); if you change either, change both. The light
+version (`src/light/page.ts`) uses the same key and the same rule.
 
 ### Adding New Markup
 
@@ -1859,6 +1876,13 @@ white card is separated only by a hairline. They use `light:bg-zinc-50` with a
 `light:border-zinc-300` so the field still reads as a field.
 
 ### Checking Your Work
+
+Most visitors now see whichever theme their device uses, so check both. To
+switch without changing your Mac's own appearance, have the browser pretend:
+in Chrome's DevTools, Rendering, "Emulate CSS media feature
+prefers-color-scheme"; in Safari's Web Inspector, the Elements tab's
+appearance button. A theme picked with the switch overrides it, so remove
+`retraclabs-theme` from local storage first.
 
 Paste this into the browser console on any page to audit contrast. It converts
 through canvas because Tailwind 4 emits `oklch()`, which cannot be parsed as RGB:

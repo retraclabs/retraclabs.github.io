@@ -215,7 +215,8 @@ const js = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
 
 /** Runs in <head>, before the page draws: the visitor's own theme choice, the
- *  one the full site's switch saves too. With none, CSS follows the device. */
+ *  one the full site's switch saves too. With none, CSS follows the device,
+ *  as the full site does too. */
 const themeBoot = () =>
   `try{var t=localStorage.getItem(${js(THEME_STORAGE_KEY)});` +
   "if(t==='light'||t==='dark'){document.documentElement.className=t;document.documentElement.style.colorScheme=t}}catch(e){}";
@@ -235,8 +236,12 @@ const pageScript = (language: Language, analyticsToken?: string) => {
     "function light(){return d.classList.contains('light')||(!d.classList.contains('dark')&&!!m&&m.matches)}" +
     `function label(){var l=light()?${js(t.toDark)}:${js(t.toLight)};b.setAttribute('aria-label',l);b.title=l}` +
     "label();b.hidden=false;if(m&&m.addEventListener)m.addEventListener('change',label);" +
-    "b.onclick=function(){var n=light()?'dark':'light';d.className=n;d.style.colorScheme=n;" +
-    `try{localStorage.setItem(${js(THEME_STORAGE_KEY)},n)}catch(e){}label()};` +
+    // As on the full site (applyTheme in src/app/theme.ts): picking the
+    // device's own theme forgets the choice, so the page follows the device
+    // again, live, through the CSS above.
+    "b.onclick=function(){var n=light()?'dark':'light',a=n===(m&&m.matches?'light':'dark');" +
+    "d.className=a?'':n;d.style.colorScheme=a?'':n;" +
+    `try{if(a)localStorage.removeItem(${js(THEME_STORAGE_KEY)});else localStorage.setItem(${js(THEME_STORAGE_KEY)},n)}catch(e){}label()};` +
     analytics +
     '})()'
   );

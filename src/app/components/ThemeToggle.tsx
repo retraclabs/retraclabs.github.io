@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { Moon, Sun } from 'lucide-react';
-import { applyTheme, readStoredTheme, type Theme } from '../theme';
+import { applyTheme, followDevice, type Theme } from '../theme';
 import { useStrings } from '../i18n/context';
 
 /* Sits in the menu bar. The icon shows what you will GET, not what you are in,
@@ -13,8 +13,10 @@ export const ThemeToggle = () => {
   // index.html has already put the class on <html> before React mounted, so
   // this only syncs component state with what is already on screen. Reading it
   // back from the DOM rather than storage keeps the two from disagreeing.
+  // Then it follows the device, for as long as the reader hasn't picked.
   useEffect(() => {
-    setTheme(document.documentElement.classList.contains('light') ? 'light' : readStoredTheme());
+    setTheme(document.documentElement.classList.contains('light') ? 'light' : 'dark');
+    return followDevice(setTheme);
   }, []);
 
   const toggle = () => {

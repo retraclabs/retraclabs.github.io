@@ -12,16 +12,17 @@
          public/duo.js explains; delete both once Safari stops needing it. -->
     <script src="/duo.js"></script>
     <script>
-      // Runs before React. Keep the storage key in sync with src/app/theme.ts.
+      // Runs before React, so the page never flashes the wrong theme: the one
+      // the visitor picked with the switch, else their device's own setting.
+      // Keep it in step with currentTheme() in src/app/theme.ts.
       (function () {
-        try {
-          if (localStorage.getItem('retraclabs-theme') === 'light') {
-            document.documentElement.classList.add('light');
-            document.documentElement.style.colorScheme = 'light';
-          } else {
-            document.documentElement.style.colorScheme = 'dark';
-          }
-        } catch (e) {}
+        var theme;
+        try { theme = localStorage.getItem('retraclabs-theme'); } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        if (theme === 'light') document.documentElement.classList.add('light');
+        document.documentElement.style.colorScheme = theme;
       })();
     </script>
     <!-- Analytics: Cloudflare Web Analytics. It sets no cookies and stores
@@ -58,51 +59,75 @@
         }
       })();
     </script>
-    <!-- "Loading Slowly?": a card that offers the light version of the homepage
-         (/light/, built from src/light/page.ts) when the app still hasn't
-         drawn anything three seconds into a visit, and goes away the moment it
-         does. Everything it needs is in this file, so it arrives with the
-         page's first bytes: these styles, the card at the end of <body>, and
-         the script after it, which holds its Spanish words. To see it on
-         demand, add ?light-prompt to the address. MAINTAINING.md, "The Light
-         Version". -->
+    <!-- Two small 8-bit cards that point to the light version of the homepage
+         (/light/, built from src/light/page.ts). "Loading Slowly?" appears
+         when the app still hasn't drawn anything three seconds into a visit,
+         and goes away the moment it does; add ?light-prompt to the address to
+         see it on demand. The other shows instead of the app when JavaScript
+         is off. Everything they need is in this file, so they arrive with the
+         page's first bytes. MAINTAINING.md, "The Light Version". -->
     <style>
       @font-face{font-family:Pix;src:url(/fonts/silkscreen-regular.woff2) format("woff2");font-display:swap}
-      #slow{--bg:#18181b;--line:#3f3f46;--text:#fafafa;--muted:#a1a1aa;--well:#27272a;--btn:#fafafa;--on-btn:#09090b;--shade:#a1a1aa;--drop:rgba(0,0,0,.55);position:fixed;z-index:100;left:19px;right:19px;bottom:calc(23px + env(safe-area-inset-bottom));max-width:22rem;margin:0 auto;padding:18px;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:left;box-shadow:0 -3px 0 0 var(--line),0 3px 0 0 var(--line),-3px 0 0 0 var(--line),3px 0 0 0 var(--line),0 24px 60px var(--drop);animation:slow-pop .3s steps(3)}
-      #slow.light{--bg:#fff;--line:#d4d4d8;--text:#18181b;--muted:#52525b;--well:#e4e4e7;--btn:#18181b;--on-btn:#fafafa;--shade:#52525b;--drop:rgba(0,0,0,.18)}
+      .pix-card{--bg:#18181b;--line:#3f3f46;--text:#fafafa;--muted:#a1a1aa;--well:#27272a;--btn:#fafafa;--on-btn:#09090b;--shade:#a1a1aa;--drop:rgba(0,0,0,.55);box-sizing:border-box;max-width:22rem;margin:0 auto;padding:18px;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:left;box-shadow:0 -3px 0 0 var(--line),0 3px 0 0 var(--line),-3px 0 0 0 var(--line),3px 0 0 0 var(--line),0 24px 60px var(--drop)}
+      .light .pix-card{--bg:#fff;--line:#d4d4d8;--text:#18181b;--muted:#52525b;--well:#e4e4e7;--btn:#18181b;--on-btn:#fafafa;--shade:#52525b;--drop:rgba(0,0,0,.18)}
+      .pix-card .pix-label{margin:0;font:12px/1 Pix,ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+      .pix-card .pix-title{margin:0 0 4px;font-size:18px;line-height:1.25;font-weight:700}
+      .pix-card .pix-body{margin:0 0 18px;color:var(--muted)}
+      .pix-card .pix-go{display:block;margin:3px;padding:12px;text-align:center;background:var(--btn);color:var(--on-btn);text-decoration:none;font:13px/1 Pix,ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 -3px 0 0 var(--btn),0 3px 0 0 var(--btn),-3px 0 0 0 var(--btn),3px 0 0 0 var(--btn),inset -3px -3px 0 0 var(--shade)}
+      .pix-card .pix-go:active{box-shadow:0 -3px 0 0 var(--btn),0 3px 0 0 var(--btn),-3px 0 0 0 var(--btn),3px 0 0 0 var(--btn),inset 3px 3px 0 0 var(--shade)}
+      /* "Loading Slowly?", at the bottom of the screen. The lab rat walks
+         along a block progress bar, a step at a time. */
+      #slow{position:fixed;z-index:100;left:19px;right:19px;bottom:calc(23px + env(safe-area-inset-bottom));animation:slow-pop .3s steps(3)}
       #slow[hidden]{display:none}
       @keyframes slow-pop{from{opacity:0;transform:translateY(12px)}}
-      #slow .slow-label{margin:0;font:12px/1 Pix,ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-      /* The lab rat walks along a block progress bar, a step at a time. */
       #slow .slow-track{position:relative;height:30px;margin:12px 0 16px}
       #slow .slow-rat{position:absolute;left:0;bottom:12px;width:32px;height:16px;animation:slow-walk 3.2s steps(16) infinite,slow-hop .25s steps(1) infinite alternate}
-      #slow.light .slow-rat{filter:drop-shadow(1px 0 0 #18181b) drop-shadow(-1px 0 0 #18181b) drop-shadow(0 1px 0 #18181b) drop-shadow(0 -1px 0 #18181b)}
+      .light #slow .slow-rat{filter:drop-shadow(1px 0 0 #18181b) drop-shadow(-1px 0 0 #18181b) drop-shadow(0 1px 0 #18181b) drop-shadow(0 -1px 0 #18181b)}
       @keyframes slow-walk{to{left:calc(100% - 32px)}}
       @keyframes slow-hop{to{transform:translateY(-2px)}}
       #slow .slow-blocks{position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--well);-webkit-mask:repeating-linear-gradient(90deg,#000 0 8px,transparent 0 12px);mask:repeating-linear-gradient(90deg,#000 0 8px,transparent 0 12px)}
       #slow .slow-blocks i{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,#e879f9 0 25%,#ec4899 0 50%,#f36d6a 0 75%,#fb923c 0);clip-path:inset(0 100% 0 0);animation:slow-fill 3.2s steps(16) infinite}
       @keyframes slow-fill{to{clip-path:inset(0 0 0 0)}}
-      #slow h2{margin:0 0 4px;font-size:18px;line-height:1.25;font-weight:700}
-      #slow .slow-body{margin:0 0 18px;color:var(--muted)}
-      #slow .slow-go{display:block;margin:3px;padding:12px;text-align:center;background:var(--btn);color:var(--on-btn);text-decoration:none;font:13px/1 Pix,ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 -3px 0 0 var(--btn),0 3px 0 0 var(--btn),-3px 0 0 0 var(--btn),3px 0 0 0 var(--btn),inset -3px -3px 0 0 var(--shade)}
-      #slow .slow-go:active{box-shadow:0 -3px 0 0 var(--btn),0 3px 0 0 var(--btn),-3px 0 0 0 var(--btn),3px 0 0 0 var(--btn),inset 3px 3px 0 0 var(--shade)}
       #slow .slow-wait{display:block;width:100%;margin:8px 0 0;padding:10px;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
       @media (prefers-reduced-motion:reduce){#slow,#slow .slow-rat,#slow .slow-blocks i{animation:none}#slow .slow-blocks i{clip-path:inset(0 50% 0 0)}#slow .slow-rat{left:calc(50% - 32px)}}
     </style>
+    <!-- With JavaScript off, the script above can't run, so the page and its
+         card follow the device's setting here instead. -->
+    <noscript>
+      <style>
+        #nojs{width:calc(100% - 38px);margin:18vh auto 0}
+        #nojs .pix-label{margin-bottom:10px}
+        #nojs .nojs-es{margin:18px 0 0;font-size:14px;color:var(--muted)}
+        #nojs .nojs-es a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+        @media (prefers-color-scheme:light){
+          :root,:root body{background-color:#f4f4f5;color-scheme:light}
+          #nojs{--bg:#fff;--line:#d4d4d8;--text:#18181b;--muted:#52525b;--btn:#18181b;--on-btn:#fafafa;--shade:#52525b;--drop:rgba(0,0,0,.18)}
+        }
+      </style>
+    </noscript>
 </head>
 <body>
 <div id="root"></div>
-<aside id="slow" aria-labelledby="slow-title" hidden>
-  <p class="slow-label" data-t="label">Still Loading</p>
+<aside id="slow" class="pix-card" aria-labelledby="slow-title" hidden>
+  <p class="pix-label" data-t="label">Still Loading</p>
   <div class="slow-track" aria-hidden="true">
     <svg class="slow-rat" viewBox="0 0 16 8" shape-rendering="crispEdges"><path fill="#fff" d="M11 0h2v1h-2zM10 1h1v1h-1zM13 1h1v1h-1zM4 2h11v1H4zM2 3h11v1H2zM14 3h2v1h-2zM1 4h14v1H1zM1 5h12v1H1zM3 6h2v1H3zM10 6h2v1h-2z"/><path fill="#f472b6" d="M11 1h2v1h-2zM15 4h1v1h-1zM0 5h1v2H0zM1 7h2v1H1z"/><path fill="#09090b" d="M13 3h1v1h-1z"/><path fill="#d4d4d8" d="M13 5h2v1h-2z"/></svg>
     <div class="slow-blocks"><i></i></div>
   </div>
-  <h2 id="slow-title" data-t="title">Loading Slowly?</h2>
-  <p class="slow-body" data-t="body">The light version has the same apps and links at a fraction of the size.</p>
-  <a class="slow-go" href="/light/" data-t="go">Open the Light Version</a>
+  <h2 id="slow-title" class="pix-title" data-t="title">Loading Slowly?</h2>
+  <p class="pix-body" data-t="body">The light version has the same apps and links at a fraction of the size.</p>
+  <a class="pix-go" href="/light/" data-t="go">Open the Light Version</a>
   <button class="slow-wait" type="button" data-t="wait">Keep Waiting</button>
 </aside>
+<noscript>
+  <section id="nojs" class="pix-card" aria-labelledby="nojs-title">
+    <p class="pix-label">Retrac Labs</p>
+    <h1 id="nojs-title" class="pix-title">This Site Needs JavaScript</h1>
+    <p class="pix-body">The light version has the same apps and links, and works without it.</p>
+    <a class="pix-go" href="/light/">Open the Light Version</a>
+    <p class="nojs-es" lang="es">Este sitio necesita JavaScript. <a href="/light/es/">Abre la versión ligera</a>, que funciona sin él.</p>
+  </section>
+</noscript>
 <script>
   (function () {
     var slow = document.getElementById('slow'), root = document.getElementById('root');
@@ -138,14 +163,6 @@
     // headed to, if any.
     var slug = (location.hash.match(/^#\/(?:(?:en|es)\/)?projects\/([a-z0-9-]+)$/) || [])[1];
     slow.querySelector('a').href = (language === 'es' ? '/light/es/' : '/light/') + (slug ? '#' + slug : '');
-
-    // Light when the visitor chose light, or chose nothing and their device is
-    // set to light, as the light page decides. The key is src/app/theme.ts's.
-    var theme;
-    try { theme = localStorage.getItem('retraclabs-theme'); } catch (e) {}
-    if (theme === 'light' || (theme !== 'dark' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches)) {
-      slow.className = 'light';
-    }
 
     // The app has drawn once React has put anything in #root. Three seconds
     // count from when the visit began, not from when this script ran.
