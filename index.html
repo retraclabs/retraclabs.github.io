@@ -58,9 +58,110 @@
         }
       })();
     </script>
+    <!-- "Loading Slowly?": a card that offers the light version of the homepage
+         (/light/, built from src/light/page.ts) when the app still hasn't
+         drawn anything three seconds into a visit, and goes away the moment it
+         does. Everything it needs is in this file, so it arrives with the
+         page's first bytes: these styles, the card at the end of <body>, and
+         the script after it, which holds its Spanish words. To see it on
+         demand, add ?light-prompt to the address. MAINTAINING.md, "The Light
+         Version". -->
+    <style>
+      @font-face{font-family:Pix;src:url(/fonts/silkscreen-regular.woff2) format("woff2");font-display:swap}
+      #slow{--bg:#18181b;--line:#3f3f46;--text:#fafafa;--muted:#a1a1aa;--well:#27272a;--btn:#fafafa;--on-btn:#09090b;--shade:#a1a1aa;--drop:rgba(0,0,0,.55);position:fixed;z-index:100;left:19px;right:19px;bottom:calc(23px + env(safe-area-inset-bottom));max-width:22rem;margin:0 auto;padding:18px;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:left;box-shadow:0 -3px 0 0 var(--line),0 3px 0 0 var(--line),-3px 0 0 0 var(--line),3px 0 0 0 var(--line),0 24px 60px var(--drop);animation:slow-pop .3s steps(3)}
+      #slow.light{--bg:#fff;--line:#d4d4d8;--text:#18181b;--muted:#52525b;--well:#e4e4e7;--btn:#18181b;--on-btn:#fafafa;--shade:#52525b;--drop:rgba(0,0,0,.18)}
+      #slow[hidden]{display:none}
+      @keyframes slow-pop{from{opacity:0;transform:translateY(12px)}}
+      #slow .slow-label{margin:0;font:12px/1 Pix,ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+      /* The lab rat walks along a block progress bar, a step at a time. */
+      #slow .slow-track{position:relative;height:30px;margin:12px 0 16px}
+      #slow .slow-rat{position:absolute;left:0;bottom:12px;width:32px;height:16px;animation:slow-walk 3.2s steps(16) infinite,slow-hop .25s steps(1) infinite alternate}
+      #slow.light .slow-rat{filter:drop-shadow(1px 0 0 #18181b) drop-shadow(-1px 0 0 #18181b) drop-shadow(0 1px 0 #18181b) drop-shadow(0 -1px 0 #18181b)}
+      @keyframes slow-walk{to{left:calc(100% - 32px)}}
+      @keyframes slow-hop{to{transform:translateY(-2px)}}
+      #slow .slow-blocks{position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--well);-webkit-mask:repeating-linear-gradient(90deg,#000 0 8px,transparent 0 12px);mask:repeating-linear-gradient(90deg,#000 0 8px,transparent 0 12px)}
+      #slow .slow-blocks i{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,#e879f9 0 25%,#ec4899 0 50%,#f36d6a 0 75%,#fb923c 0);clip-path:inset(0 100% 0 0);animation:slow-fill 3.2s steps(16) infinite}
+      @keyframes slow-fill{to{clip-path:inset(0 0 0 0)}}
+      #slow h2{margin:0 0 4px;font-size:18px;line-height:1.25;font-weight:700}
+      #slow .slow-body{margin:0 0 18px;color:var(--muted)}
+      #slow .slow-go{display:block;margin:3px;padding:12px;text-align:center;background:var(--btn);color:var(--on-btn);text-decoration:none;font:13px/1 Pix,ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 -3px 0 0 var(--btn),0 3px 0 0 var(--btn),-3px 0 0 0 var(--btn),3px 0 0 0 var(--btn),inset -3px -3px 0 0 var(--shade)}
+      #slow .slow-go:active{box-shadow:0 -3px 0 0 var(--btn),0 3px 0 0 var(--btn),-3px 0 0 0 var(--btn),3px 0 0 0 var(--btn),inset 3px 3px 0 0 var(--shade)}
+      #slow .slow-wait{display:block;width:100%;margin:8px 0 0;padding:10px;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
+      @media (prefers-reduced-motion:reduce){#slow,#slow .slow-rat,#slow .slow-blocks i{animation:none}#slow .slow-blocks i{clip-path:inset(0 50% 0 0)}#slow .slow-rat{left:calc(50% - 32px)}}
+    </style>
 </head>
 <body>
 <div id="root"></div>
+<aside id="slow" aria-labelledby="slow-title" hidden>
+  <p class="slow-label" data-t="label">Still Loading</p>
+  <div class="slow-track" aria-hidden="true">
+    <svg class="slow-rat" viewBox="0 0 16 8" shape-rendering="crispEdges"><path fill="#fff" d="M11 0h2v1h-2zM10 1h1v1h-1zM13 1h1v1h-1zM4 2h11v1H4zM2 3h11v1H2zM14 3h2v1h-2zM1 4h14v1H1zM1 5h12v1H1zM3 6h2v1H3zM10 6h2v1h-2z"/><path fill="#f472b6" d="M11 1h2v1h-2zM15 4h1v1h-1zM0 5h1v2H0zM1 7h2v1H1z"/><path fill="#09090b" d="M13 3h1v1h-1z"/><path fill="#d4d4d8" d="M13 5h2v1h-2z"/></svg>
+    <div class="slow-blocks"><i></i></div>
+  </div>
+  <h2 id="slow-title" data-t="title">Loading Slowly?</h2>
+  <p class="slow-body" data-t="body">The light version has the same apps and links at a fraction of the size.</p>
+  <a class="slow-go" href="/light/" data-t="go">Open the Light Version</a>
+  <button class="slow-wait" type="button" data-t="wait">Keep Waiting</button>
+</aside>
+<script>
+  (function () {
+    var slow = document.getElementById('slow'), root = document.getElementById('root');
+    var force = /[?&]light-prompt\b/.test(location.search);
+
+    // The page's language, chosen the way src/app/data/languages.ts chooses
+    // it: the address (#/es/...), else the visitor's saved choice, else the
+    // first of the browser's languages the site has, else English.
+    var language = (location.hash.match(/^#\/(en|es)(\/|$)/) || [])[1];
+    try { language = language || localStorage.getItem('retraclabs.language'); } catch (e) {}
+    if (language !== 'en' && language !== 'es') {
+      language = 'en';
+      var tags = navigator.languages || [navigator.language];
+      for (var i = 0; i < tags.length; i++) {
+        var code = String(tags[i]).slice(0, 2).toLowerCase();
+        if (code === 'en' || code === 'es') { language = code; break; }
+      }
+    }
+    if (language === 'es') {
+      var words = {
+        label: 'Sigue cargando',
+        title: '¿Tarda en cargar?',
+        body: 'La versión ligera tiene las mismas apps y enlaces, y pesa mucho menos.',
+        go: 'Abrir la versión ligera',
+        wait: 'Seguir esperando'
+      };
+      var parts = slow.querySelectorAll('[data-t]');
+      for (var j = 0; j < parts.length; j++) parts[j].textContent = words[parts[j].getAttribute('data-t')];
+      slow.lang = 'es';
+    }
+
+    // Opens the light page in the same language, at the app the visitor was
+    // headed to, if any.
+    var slug = (location.hash.match(/^#\/(?:(?:en|es)\/)?projects\/([a-z0-9-]+)$/) || [])[1];
+    slow.querySelector('a').href = (language === 'es' ? '/light/es/' : '/light/') + (slug ? '#' + slug : '');
+
+    // Light when the visitor chose light, or chose nothing and their device is
+    // set to light, as the light page decides. The key is src/app/theme.ts's.
+    var theme;
+    try { theme = localStorage.getItem('retraclabs-theme'); } catch (e) {}
+    if (theme === 'light' || (theme !== 'dark' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches)) {
+      slow.className = 'light';
+    }
+
+    // The app has drawn once React has put anything in #root. Three seconds
+    // count from when the visit began, not from when this script ran.
+    var drawn = function () { return root.hasChildNodes(); };
+    slow.querySelector('button').onclick = function () { slow.hidden = true; };
+    if (!force && window.MutationObserver) {
+      new MutationObserver(function (changes, observer) {
+        if (drawn()) { slow.hidden = true; observer.disconnect(); }
+      }).observe(root, { childList: true });
+    }
+    var waited = window.performance && performance.now ? performance.now() : 0;
+    setTimeout(function () {
+      if (force || !drawn()) slow.hidden = false;
+    }, force ? 0 : Math.max(0, 3000 - waited));
+  })();
+</script>
 <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

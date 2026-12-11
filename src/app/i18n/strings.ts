@@ -112,6 +112,19 @@ const en = {
     privacy: 'Privacy Policy',
     email: 'Email',
   },
+  /** The light version of the homepage, /light/ (src/light/page.ts). It also
+   *  uses `home`, `status`, `theme`, and `footer` above. The "Loading Slowly?"
+   *  prompt that offers it keeps its own words in index.html. */
+  light: {
+    title: 'Retrac Labs (Light Version)',
+    fullSite: 'Full Site',
+    apps: 'Apps',
+    details: 'Details',
+    /** After the price, on a shipped app's card. */
+    requires: (requires: string) => `Needs ${requires}.`,
+    note: 'This is the light version of retraclabs.co, made for slow connections.',
+    openFullSite: 'Open the full site',
+  },
 };
 
 export type Strings = typeof en;
@@ -203,6 +216,15 @@ const es: Strings = {
     becomeLabRat: 'Hazte rata de laboratorio',
     privacy: 'Política de privacidad',
     email: 'Correo',
+  },
+  light: {
+    title: 'Retrac Labs (versión ligera)',
+    fullSite: 'Sitio completo',
+    apps: 'Apps',
+    details: 'Detalles',
+    requires: (requires: string) => `Requiere ${requires}.`,
+    note: 'Esta es la versión ligera de retraclabs.co, hecha para conexiones lentas.',
+    openFullSite: 'Abrir el sitio completo',
   },
 };
 

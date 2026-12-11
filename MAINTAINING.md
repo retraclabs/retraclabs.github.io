@@ -61,6 +61,7 @@ src/app/components/Footer.tsx
 src/app/components/PrivacyPolicy.tsx
 src/app/data/projects.ts
 src/app/data/accents.ts
+src/light/page.ts
 src/styles/index.css
 src/styles/theme.css
 src/styles/cursors.css
@@ -78,6 +79,9 @@ The browser entry shell. You rarely edit this. It contains:
 <div id="root"></div>
 <script type="module" src="/src/main.tsx"></script>
 ```
+
+It also holds the "Loading Slowly?" card, which offers the light version of
+the homepage when the app is slow to arrive. See "The Light Version" below.
 
 ### `src/main.tsx`
 
@@ -124,6 +128,9 @@ Current route patterns:
 #/get-on-the-rug/terms     (forwards to Apple's Standard License Agreement)
 #/projects/<slug>
 ```
+
+Two pages sit outside the app, at real addresses: `/light/` and `/light/es/`,
+the light version of the homepage. See "The Light Version" below.
 
 `#/apunte/why-not-whisper` is a lab note. Lab notes do not appear in App.tsx's
 list of pages; they come from their own registry. See "Lab Notes" below.
@@ -857,6 +864,8 @@ rest of App.tsx compares against `#/about`, never `#/es/about`.
 | Product copy: teasers, summaries, descriptions, lists, price | `src/app/data/projects.es.ts` |
 | Screenshot alt text and captions | each screenshot's `translations` in `projects.ts` |
 | A lab note | its `translations` in `src/app/labNotes/index.ts`, and its `.es.tsx` beside the English |
+| The light version of the homepage | `src/app/i18n/strings.ts` (`light`), with everything else from the rows above |
+| The "Loading Slowly?" card | `index.html`: English in the card, Spanish in the script after it |
 
 Components read the language with `useLanguage()` and the interface text with
 `useStrings()`, both from `src/app/i18n/context.tsx`.
@@ -959,6 +968,56 @@ see the new one once. Keep the same storage key: it holds the last notice
 closed, so old IDs don't pile up. The same day, move the explainer to the
 present tense, name the app, and link it from that app's page and the
 privacy policy.
+
+## The Light Version
+
+A plain, fast copy of the homepage for connections too slow for the app:
+`/light/` in English and `/light/es/` in Spanish. It has the mission, the
+shipped apps with their App Store links, and what's still in the lab, in
+under 20 KB with its icons and pixel font. The full homepage is about
+260 KB. It follows the device's light or dark setting, has its own theme
+switch, and shares the full site's saved choice, so picking a theme on one
+carries to the other.
+
+**The prompt.** `index.html` holds a small card, "Loading Slowly?", that
+offers the light version when the app still hasn't drawn anything three
+seconds after the visit began, and goes away the moment the app draws. Its
+styles, markup, and script are all inline in `index.html`, so it arrives with
+the page and waits on nothing; only its pixel font loads separately, and only
+if the card appears. It opens the light page in the visitor's language,
+chosen the way the site chooses (the address, then the saved choice, then the
+browser's), and, from an app's page, scrolled to that app. It's light or dark
+by the visitor's saved theme, or the device's setting when there is none.
+
+To see it on demand, add `?light-prompt` to the address:
+`https://retraclabs.co/?light-prompt`. It then stays up even after the app
+draws.
+
+**How the pages are built.** `src/light/page.ts` renders both from the
+homepage's own data: `projects.ts`, `projects.es.ts`, `mission.ts`,
+`accents.ts`, and `strings.ts`. The `light-pages` plugin in `vite.config.ts`
+writes them into `dist/light/` at every build, and `npm run dev` renders them
+on request at `http://localhost:5173/light/`. A new price, a reworded teaser,
+or a newly announced app reaches them on the next deploy, with nothing else
+to edit.
+
+**The order.** The shipped apps come first, in the order `SHIPPED_FIRST` in
+`page.ts` lists them (Apunte, Amparo, Retazo), then Get On The Rug
+(`SHIPPED_LAST`), then everything still in the lab, in the homepage's order.
+An app that ships later lands after the first three until it's added to
+`SHIPPED_FIRST`. A project that isn't announced shows only its codename,
+platform, status, and teaser, as it does on the homepage.
+
+**Icons and colors.** The pages use `icon-96.webp`, which
+`tools/app-icons.py` writes beside each app's `icon.webp`; without one, they
+fall back to the 256px icon. Each project's label color comes from its
+accent's `text` classes in `accents.ts`. A shade `page.ts` doesn't know stops
+the build with a message saying so; add it to `TAILWIND` there.
+
+**Analytics and search.** The pages count visits with the full site's
+Cloudflare Web Analytics token, which the build reads from `index.html`. The
+beacon loads after everything else, and only on retraclabs.co. They're marked
+`noindex`, so search results keep pointing at the full site.
 
 ## Lab Notes
 

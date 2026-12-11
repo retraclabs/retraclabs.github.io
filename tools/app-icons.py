@@ -5,7 +5,8 @@
 Writes src/app/assets/<slug>/icon.webp, 256px with a transparent corner, for
 every app in APPS below. The cards, the product pages, and the "More From
 Retrac Labs" list show it in place of the Lucide icon (`appIcon` in
-projects.ts).
+projects.ts). Beside it goes icon-96.webp, the same icon at 96px, for the
+light version of the homepage (/light/, src/light/page.ts).
 
 Icons drawn in Icon Composer (an `.icon` folder) are rendered by Xcode's own
 ictool, the same renderer the App Store build uses, so the glass and shading
@@ -27,6 +28,7 @@ HOME = Path.home()
 ASSETS = Path(__file__).parent.parent / 'src' / 'app' / 'assets'
 ICTOOL = '/Applications/Xcode.app/Contents/Applications/Icon Composer.app/Contents/Executables/ictool'
 SIZE = 256   # four times the 64px it shows at on a card, so it stays sharp at 2x and 3x
+SMALL = 96   # twice the 48px the light version shows it at
 
 # slug: (source, platform for an .icon). The platform decides the shape and
 # lighting ictool draws: macOS for Mac apps, iOS for iPhone apps.
@@ -73,12 +75,13 @@ def main():
                 image.putalpha(shape)
             else:   # a Mac icon, already shaped, with a margin around it
                 image = image.crop(image.getchannel('A').getbbox())
-        out = ASSETS / slug / 'icon.webp'
-        out.parent.mkdir(exist_ok=True)
-        buffer = io.BytesIO()
-        image.resize((SIZE, SIZE), Image.LANCZOS).save(buffer, 'WEBP', quality=90, method=6)
-        out.write_bytes(buffer.getvalue())
-        print(f'{out.relative_to(ASSETS.parent.parent.parent)}  {len(buffer.getvalue()):>6} bytes')
+        for size, name in ((SIZE, 'icon.webp'), (SMALL, 'icon-96.webp')):
+            out = ASSETS / slug / name
+            out.parent.mkdir(exist_ok=True)
+            buffer = io.BytesIO()
+            image.resize((size, size), Image.LANCZOS).save(buffer, 'WEBP', quality=90, method=6)
+            out.write_bytes(buffer.getvalue())
+            print(f'{out.relative_to(ASSETS.parent.parent.parent)}  {len(buffer.getvalue()):>6} bytes')
 
 
 if __name__ == '__main__':
