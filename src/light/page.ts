@@ -60,7 +60,7 @@ const TAILWIND: Record<string, string> = {
   'emerald-400': '#34d399', 'emerald-700': '#047857',
   'sky-400': '#38bdf8', 'sky-700': '#0369a1',
   'purple-400': '#c084fc', 'purple-700': '#7e22ce',
-  'green-400': '#4ade80', 'green-700': '#15803d',
+  'green-400': '#4ade80', 'green-800': '#166534',
   'orange-400': '#fb923c', 'orange-700': '#c2410c',
   'amber-700': '#b45309',
   'fuchsia-400': '#e879f9', 'fuchsia-700': '#a21caf',

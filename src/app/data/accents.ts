@@ -90,9 +90,9 @@ export const ACCENTS: Record<ProjectAccent, AccentStyle> = {
   },
   green: {
     border: 'hover:border-green-500',
-    text: 'text-green-400 light:text-green-700',
-    iconBg: 'bg-zinc-800 light:bg-zinc-100 text-green-400 light:text-green-700',
-    pill: 'bg-green-500/10 text-green-400 light:text-green-700 border-green-500/20',
+    text: 'text-green-400 light:text-green-800',
+    iconBg: 'bg-zinc-800 light:bg-zinc-100 text-green-400 light:text-green-800',
+    pill: 'bg-green-500/10 text-green-400 light:text-green-800 border-green-500/20',
     shadow: 'rgba(34,197,94,1)',
     glow: 'bg-[radial-gradient(circle_at_20%_25%,rgba(34,197,94,0.13),transparent_55%)]',
     detailGlow: 'bg-green-500',

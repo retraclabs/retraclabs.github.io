@@ -1861,7 +1861,9 @@ text-zinc-500    light:text-zinc-600    zinc-500 is 4.39:1 on light, just under 
 
 **Accents get darker on light, not lighter.** A 400-weight accent on white is
 unreadable, so `text-cyan-400` pairs with `light:text-cyan-700`, and so on
-through the palette in `src/app/data/accents.ts`.
+through the palette in `src/app/data/accents.ts`. Green goes one further, to
+`light:text-green-800`: green-700 measured 4.497:1 on the page ground, a hair
+under AA (December 11, 2026).
 
 ### Two Traps
 

@@ -17,7 +17,7 @@ export const HashDropTerms = () => {
                 </motion.a>
 
                 <section className="border-4 border-zinc-800 light:border-zinc-200 bg-zinc-900 light:bg-white rounded-[1.5rem] sm:rounded-[2rem] p-6 sm:p-10">
-                    <div className="text-xs font-mono font-black text-green-400 light:text-green-700 uppercase tracking-widest mb-4">
+                    <div className="text-xs font-mono font-black text-green-400 light:text-green-800 uppercase tracking-widest mb-4">
                         Hash Drop
                     </div>
 
@@ -237,7 +237,7 @@ export const HashDropTerms = () => {
                                 See also:{' '}
                                 <a
                                     href="#/hash-drop/privacy"
-                                    className="text-green-400 light:text-green-700 hover:text-green-300 light:hover:text-green-800 font-bold"
+                                    className="text-green-400 light:text-green-800 hover:text-green-300 light:hover:text-green-900 font-bold"
                                 >
                                     Hash Drop Privacy Policy
                                 </a>.
