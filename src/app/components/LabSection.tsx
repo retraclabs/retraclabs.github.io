@@ -101,9 +101,9 @@ export const LabSection = () => {
   const mission = MISSION_IN[language];
 
   return (
-  <section id="apps" className="py-16 sm:py-24 px-4 sm:px-6 relative z-10">
+  <section id="apps" className="pt-6 pb-16 sm:py-24 px-4 sm:px-6 relative z-10">
     <div className="max-w-6xl mx-auto">
-      <div id="about" className="flex flex-col items-center mb-24 sm:mb-40 pt-10 sm:pt-12 scroll-mt-32">
+      <div id="about" className="flex flex-col items-center mb-24 sm:mb-40 pt-2 sm:pt-12 scroll-mt-32">
         {/* Three tiers, descending in weight: the claim, the proof, then the
             craft note. A first-time reader should learn what these apps refuse
             to do before learning how they feel. */}

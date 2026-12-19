@@ -162,6 +162,13 @@ the lab rat that rises in as the wordmark goes. `heroChoreography.ts` holds the
 numbers, because App.tsx needs the same numbers to know when to bring the menu
 bar in.
 
+When the page opens, RETRAC and then LABS rise into place. That entrance is a
+CSS animation, `hero-rise` in `src/styles/theme.css`, not a Motion spring. The
+browser runs it on its own from the first paint, so it can't stall waiting on a
+script, which on iPhones sometimes left the wordmark blank until a tap. For the
+same reason, the wordmark gets its own layer (`will-change`) only while the zoom
+is running, not from the first frame.
+
 As you scroll, the wordmark rushes toward you, blurs, and burns off: the same
 move jarredmcarter.com makes. Three values drive it:
 
@@ -173,8 +180,12 @@ opacity  1 → 0        // burns off
 
 To change the numbers, edit `heroChoreography.ts`:
 
-- `HERO_SECTION_VH`: how tall the hero section is, so how much scrolling the
-  whole move takes. Bigger means slower.
+- `HERO_SECTION_VH` and `HERO_SECTION_VH_PHONE`: how tall the hero section is,
+  185 and, on phones, 150, so how much scrolling the whole move takes. Bigger
+  means slower. Phones get less because the wordmark there is only as tall as
+  the screen is wide, and 185 left a long empty stretch before the rat.
+  `Hero.tsx` sets the same heights as Tailwind classes (`h-[150svh]
+  sm:h-[185svh]`), so change both together.
 - `HERO_FADE_END`: how far into that scroll the wordmark is fully gone. `0.8`
   means it finishes at 80%. The rest of the scroll is the lab rat's.
 - `RAT_IN_START` and `RAT_IN_END`: when the rat fades in, measured against the
@@ -186,7 +197,8 @@ screen, so it scrolls up into view from below while the wordmark burns off, and
 then carries on into "Can't, Not Won't." Without it, that stretch was about 300
 pixels of scrolling over an empty black screen. Its size is set on the
 `<LabRat>` in `Hero.tsx`, and its distance from the bottom of the section by
-`bottom-[5svh]` on the element wrapping it.
+`bottom-[2svh] sm:bottom-[5svh]` on the element wrapping it, so it sits a little
+lower on phones.
 
 The menu bar appears the moment the wordmark is gone. That is deliberate; the
 two are meant to hand off to each other. `heroDissipatedAt()` is the single

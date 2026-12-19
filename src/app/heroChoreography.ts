@@ -6,8 +6,22 @@
    reader, blurs, and fades out, rather than simply scrolling off the top. */
 
 /** Total height of the hero section, in vh. The scrollable span is this minus
- *  the 100vh the sticky panel occupies, so 185 gives 85vh of runway. */
+ *  the 100vh the sticky panel occupies, so 185 gives 85vh of runway.
+ *
+ *  Phones get a shorter runway. The wordmark is only as tall as the screen is
+ *  wide there, so 85vh of scrolling left a long empty stretch between it and
+ *  the lab rat. 150 brings the rat up while LABS is still burning off.
+ *
+ *  Hero.tsx sets these as Tailwind classes (h-[150svh] sm:h-[185svh]), so if
+ *  you change a number, change the class to match. PHONE_MAX_PX is the edge of
+ *  Tailwind's `sm` breakpoint. */
 export const HERO_SECTION_VH = 185;
+export const HERO_SECTION_VH_PHONE = 150;
+const PHONE_MAX_PX = 639.98;
+
+/** The hero height (vh) the current screen is using. */
+export const heroSectionVh = () =>
+  window.matchMedia(`(max-width: ${PHONE_MAX_PX}px)`).matches ? HERO_SECTION_VH_PHONE : HERO_SECTION_VH;
 
 /** Fraction of that runway the wordmark takes to fully dissipate. The tail
  *  that is left over is where the lab rat finishes rising into view, before
@@ -30,4 +44,4 @@ export const smooth = (v: number) => v * v * (3 - 2 * v);
 /** Scroll position (px) at which the wordmark has completely dissipated.
  *  App.tsx reveals the menu bar here. */
 export const heroDissipatedAt = () =>
-  (HERO_SECTION_VH / 100 - 1) * window.innerHeight * HERO_FADE_END;
+  (heroSectionVh() / 100 - 1) * window.innerHeight * HERO_FADE_END;

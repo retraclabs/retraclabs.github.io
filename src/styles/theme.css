@@ -179,3 +179,28 @@
     line-height: 1.5;
   }
 }
+
+/* The homepage wordmark's entrance (Hero.tsx): each word rises 30 units and
+   fades in, overshooting a little and settling, like the Motion spring it
+   replaced (duration 1s, bounce 0.4). Hero.tsx staggers the two words with
+   animation-delay. `both` holds the first frame during that delay, so the
+   words never flash in before they rise. */
+.hero-rise {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: hero-rise 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise {
+    animation: none;
+  }
+}

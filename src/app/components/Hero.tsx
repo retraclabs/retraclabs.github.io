@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useInView, useScroll, useTransform } from 'motion/react';
-import { HERO_SECTION_VH, HERO_FADE_END, RAT_IN_START, RAT_IN_END, c01, smooth } from '../heroChoreography';
+import { HERO_FADE_END, RAT_IN_START, RAT_IN_END, c01, smooth } from '../heroChoreography';
 import { LabRat } from './LabRat';
 import { useStrings } from '../i18n/context';
 
@@ -27,6 +27,11 @@ export const Hero = () => {
   );
   // Once it is gone, take it out of the compositor entirely.
   const visibility = useTransform(h, (v) => (v >= 1 ? 'hidden' : 'visible'));
+  // Promote the wordmark to its own layer only once the zoom has begun. With
+  // will-change set from the first frame, iOS Safari sometimes kept showing
+  // the layer as it was before the entrance animation (blank) until the
+  // screen was touched.
+  const willChange = useTransform(h, (v) => (v > 0 && v < 1 ? 'transform, opacity, filter' : 'auto'));
 
   // The scroll cue leaves almost immediately; it has done its job by then.
   const cueOpacity = useTransform(scrollYProgress, (p) => c01(1 - p * 9));
@@ -45,13 +50,13 @@ export const Hero = () => {
   return (
     <section
       ref={containerRef}
-      style={{ height: `${HERO_SECTION_VH}svh` }}
-      className="relative selection:bg-cyan-400 selection:text-black"
+      // Heights from heroChoreography.ts (HERO_SECTION_VH_PHONE, HERO_SECTION_VH).
+      className="relative h-[150svh] sm:h-[185svh] selection:bg-cyan-400 selection:text-black"
     >
       <div className="sticky top-0 h-[100svh] flex flex-col items-center justify-center px-4 sm:px-6 overflow-hidden">
         <motion.div
-          style={{ opacity: textOpacity, scale, filter, visibility }}
-          className="flex flex-col items-center justify-center relative z-20 pointer-events-none w-full max-w-7xl mx-auto will-change-[transform,opacity,filter]"
+          style={{ opacity: textOpacity, scale, filter, visibility, willChange }}
+          className="flex flex-col items-center justify-center relative z-20 pointer-events-none w-full max-w-7xl mx-auto"
         >
           <motion.svg
             viewBox="0 0 1000 500"
@@ -66,33 +71,31 @@ export const Hero = () => {
                 <stop offset="100%" stopColor="#fb923c" />
               </linearGradient>
             </defs>
-            <motion.text
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.1, type: 'spring', bounce: 0.4 }}
+            {/* The entrance is a CSS animation (hero-rise, in theme.css), not a
+                Motion spring. The browser runs it on its own from the first
+                paint, so it can't stall waiting on a script frame, which on
+                iPhones sometimes left the wordmark blank until a tap. */}
+            <text
               x={500}
               y="150"
               textAnchor="middle"
               dominantBaseline="middle"
-              className="font-black text-[220px] fill-white light:fill-zinc-900"
-              style={{ letterSpacing: 0 }}
+              className="hero-rise font-black text-[220px] fill-white light:fill-zinc-900"
+              style={{ letterSpacing: 0, animationDelay: '0.1s' }}
             >
               RETRAC
-            </motion.text>
-            <motion.text
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.3, type: 'spring', bounce: 0.4 }}
+            </text>
+            <text
               x={500}
               y="350"
               textAnchor="middle"
               dominantBaseline="middle"
-              className="font-black text-[220px]"
-              style={{ letterSpacing: 0 }}
+              className="hero-rise font-black text-[220px]"
+              style={{ letterSpacing: 0, animationDelay: '0.3s' }}
               fill="url(#textGrad)"
             >
               LABS
-            </motion.text>
+            </text>
           </motion.svg>
         </motion.div>
 
@@ -139,7 +142,7 @@ export const Hero = () => {
         </motion.div>
       </div>
 
-      <div className="absolute inset-x-0 bottom-[5svh] flex justify-center px-4 pointer-events-none">
+      <div className="absolute inset-x-0 bottom-[2svh] sm:bottom-[5svh] flex justify-center px-4 pointer-events-none">
         <motion.div ref={ratRef} style={{ opacity: ratIn, scale: ratScale }}>
           <LabRat className="w-44 sm:w-56 md:w-64 lg:w-72 h-auto overflow-visible" playing={ratInView} />
         </motion.div>
