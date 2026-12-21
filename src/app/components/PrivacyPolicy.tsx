@@ -1,11 +1,12 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft } from 'lucide-react';
+import { SyncExplainerLink } from './SyncExplainer';
 
 /* Keep this date current. Any substantive edit to the text below should move it,
    because "Last updated" is the first thing anyone checks when they want to know
    whether a policy still describes what actually happens. */
-const LAST_UPDATED = 'November 6, 2026';
+const LAST_UPDATED = 'December 21, 2026';
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
     <section>
@@ -82,7 +83,7 @@ export const PrivacyPolicy = () => {
                                 as app settings, preferences, notes, or other personal records. We only
                                 use this information to provide the features of the app. Information
                                 entered into Retrac Labs apps stays on your device unless you explicitly
-                                choose to share it.
+                                choose to share it, or to sync it as described in "Optional Sync" below.
                             </p>
                             <p>
                                 Separately, you may give us information directly by emailing us or by
@@ -255,6 +256,30 @@ export const PrivacyPolicy = () => {
                             </Sub>
                         </Section>
 
+                        <Section title="Optional Sync">
+                            <p>
+                                Apunte offers optional sync between your own devices. If another of our
+                                apps adds it, it will work the same way, and this section will name it.
+                                Sync is off until you turn it on. When it's on, the app encrypts your data on your
+                                device, end to end, with keys that exist only on your devices, and stores
+                                the encrypted data in your own iCloud account or in a folder you choose.
+                                Retrac Labs never receives this data and cannot decrypt it. Apple stores it
+                                and cannot decrypt it either. All processing of your data still happens on
+                                your device.
+                            </p>
+                            <p>
+                                Apple can see information about your account, that you use the app, when
+                                your devices sync, and how much encrypted data is stored, and handles that
+                                information under its own privacy policy and its own legal process
+                                guidelines. There is no recovery key: if you lose all of your devices, your
+                                synced data cannot be recovered by anyone, including Retrac Labs.
+                            </p>
+                            <p>
+                                For a plain-language explanation, see{' '}
+                                <SyncExplainerLink className="text-cyan-400 light:text-cyan-700 hover:text-cyan-300 light:hover:text-cyan-800" />.
+                            </p>
+                        </Section>
+
                         {/*
                           Project Cobra is in development and is not in anyone's hands yet, so its
                           section is held back rather than naming an unannounced app in a public
@@ -348,10 +373,13 @@ export const PrivacyPolicy = () => {
 
                         <Section title="Apunte">
                             <p>
-                                Apunte is a macOS transcription app that converts audio and video into
-                                timestamped transcripts entirely on your Mac. It ships without any
-                                outgoing-network entitlement, so it cannot transmit your audio or
-                                transcripts anywhere: no analytics, no account, no cloud. Stored audio is
+                                Apunte is a transcription app for Mac, iPhone, and iPad that converts
+                                audio and video into timestamped transcripts entirely on your device. The
+                                Mac app ships without any outgoing-network entitlement, and the iPhone and
+                                iPad app contains no networking code, so neither can transmit your audio
+                                or transcripts to Retrac Labs or anyone else: no analytics and no account.
+                                If you turn on sync, Apunte writes them, encrypted with keys only your devices
+                                hold, to a folder you choose, normally in iCloud Drive. Stored audio is
                                 encrypted at rest; the transcript database is kept locally. For full
                                 details, see the{' '}
                                 <a href="#/apunte/privacy" className="text-cyan-400 light:text-cyan-700 hover:text-cyan-300 light:hover:text-cyan-800">
@@ -412,7 +440,8 @@ export const PrivacyPolicy = () => {
                             <p>
                                 The only third parties that handle any information at all are the service
                                 providers named in this policy: Formspree for the beta form, Apple for
-                                TestFlight and the App Store, and Cloudflare for website analytics. If
+                                TestFlight and the App Store (and for iCloud, if you turn on sync), and
+                                Cloudflare for website analytics. If
                                 a specific app comes to use a third-party service, we will describe it
                                 clearly here or in that app's own privacy information before it ships.
                             </p>

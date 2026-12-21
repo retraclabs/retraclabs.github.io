@@ -124,7 +124,7 @@ Current route patterns:
 #/hash-drop/terms
 #/ambient-desk/privacy
 #/retazo/privacy
-#/sync                     ("Sync, Locked", linked from the notice card)
+#/sync                     ("Sync, Locked", linked from the notice card, both privacy policies, and Apunte's page)
 #/get-on-the-rug/privacy   (forwards to getontherug.co/privacy)
 #/get-on-the-rug/terms     (forwards to Apple's Standard License Agreement)
 #/projects/<slug>
@@ -667,7 +667,29 @@ version: {
 
 The version cards then label every number ("Mac 1.6", "iPhone and iPad
 1.1.1"), and each coming feature with the version it arrives in. The names
-come from `platformNames` in `src/app/i18n/strings.ts`. In
+come from `platformNames` in `src/app/i18n/strings.ts`.
+
+**Nothing to announce yet.** Leave `next` out, with `nextFeatures: []`, when
+nothing coming to a platform is worth announcing. Apunte has done that since
+Mac 1.7: nothing in Mac 1.8 is worth announcing, so the Next Version card
+shows iPhone and iPad 1.4 alone. With no next version on either platform, the card
+doesn't appear and Latest Version takes the full width.
+
+**A line with a link.** A feature can carry a link to a page on this site,
+shown under its words, like Apunte's sync line:
+
+```ts
+{
+  text: 'Sync with your iPhone, iPad, and other Macs through your own iCloud Drive, …',
+  link: { label: 'How It Works', href: '#/sync' },
+},
+```
+
+Give `href` the English address; the page adds `/es` on the Spanish site. The
+Spanish release repeats the line with its own `text` and `label` ("Cómo
+funciona") and the same `href`.
+
+In
 `projects.es.ts`, a release's `version` takes only the words, the second
 app's under `alsoOn: { nextFeatures }`; the numbers always come from
 `projects.ts`. Releases stay keyed by the Mac's number (`version.current`),
@@ -949,8 +971,9 @@ As, Pause Capture), since that is what the reader will see on screen.
 
 ## The Notice Card
 
-A small card that tells every visitor something once: "Changes Regarding
-Your Data", about the optional sync that's coming. It sits in the
+A small card that tells every visitor something once: "Apunte Now Syncs,
+Locked" since 2026-12-21, when it replaced "Changes Regarding Your Data", the
+card that announced sync before any app had it. It sits in the
 bottom-right corner, and across the bottom of the screen on a phone. It
 doesn't block the page, and it stays until the visitor presses one of its
 two buttons, or opens the page it links to. Then it's gone for good in that
@@ -970,18 +993,21 @@ browser.
 
 **How it remembers.** Closing the card saves one value in the browser's
 local storage: the key `retraclabs.notice`, holding the card's ID
-(`NOTICE_ID`, now `sync-notice-1`). No cookie, nothing that identifies
+(`NOTICE_ID`, now `sync-launch-1`). No cookie, nothing that identifies
 anyone, and nothing is sent anywhere. The privacy policy's "Cookies and
 Website Analytics" section lists it, beside the theme and language choices.
 If you ever store anything else in the browser, add it to that paragraph.
 
-**Replacing it.** The day an app ships sync, the card changes to "Apunte Now
-Syncs, Locked" (its words are in Sync Statement.md → "At Launch"). Give it a
-new `NOTICE_ID`, such as `sync-launch-1`, so people who closed the first one
-see the new one once. Keep the same storage key: it holds the last notice
-closed, so old IDs don't pile up. The same day, move the explainer to the
-present tense, name the app, and link it from that app's page and the
-privacy policy.
+**Replacing it.** A new notice gets a new `NOTICE_ID`, so people who closed
+the last one see the new one once; that's how the launch card reached people
+who had closed `sync-notice-1`. Keep the same storage key: it holds the last
+notice closed, so old IDs don't pile up.
+
+**When another app ships sync,** name it in the explainer in both languages
+(the statement first), and link the explainer from that app's page (a line
+with a link, under "An App on Two Platforms") and from its privacy policy, as
+Apunte's are. The legal pages link it with `SyncExplainerLink`, from
+`SyncExplainer.tsx`, which opens the Spanish page on the Spanish site.
 
 ## The Light Version
 

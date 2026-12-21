@@ -26,7 +26,7 @@ export const ApunteTerms = () => {
                     </h1>
 
                     <p className="text-zinc-400 light:text-zinc-600 font-mono font-bold mb-10">
-                        Last updated: November 10, 2026
+                        Last updated: December 21, 2026
                     </p>
 
                     <div className="space-y-10 text-zinc-300 light:text-zinc-700 font-medium leading-relaxed">
@@ -177,7 +177,21 @@ export const ApunteTerms = () => {
 
                         <section>
                             <h2 className="text-2xl font-black text-white light:text-zinc-900 mb-3">
-                                6. Recording Calls and Meetings
+                                6. Sync and Your Keys
+                            </h2>
+                            <p>
+                                Sync is optional and uses Apple's iCloud, which Apple provides under its
+                                own terms. The keys that unlock your synced data exist only on your
+                                devices. Retrac Labs never has them, offers no recovery key, and cannot
+                                recover your data if your devices are lost. You're responsible for
+                                keeping your devices safe. Sync depends on Apple's services, and we
+                                can't promise it will always be available.
+                            </p>
+                        </section>
+
+                        <section>
+                            <h2 className="text-2xl font-black text-white light:text-zinc-900 mb-3">
+                                7. Recording Calls and Meetings
                             </h2>
                             <p>
                                 On a Mac, call mode records your microphone and what other apps play
@@ -194,7 +208,7 @@ export const ApunteTerms = () => {
 
                         <section>
                             <h2 className="text-2xl font-black text-white light:text-zinc-900 mb-3">
-                                7. Limitation of Liability
+                                8. Limitation of Liability
                             </h2>
                             <p>
                                 To the maximum extent permitted by law, Retrac Labs shall not be
@@ -207,7 +221,7 @@ export const ApunteTerms = () => {
 
                         <section>
                             <h2 className="text-2xl font-black text-white light:text-zinc-900 mb-3">
-                                8. Governing Law
+                                9. Governing Law
                             </h2>
                             <p>
                                 These Terms are governed by the laws of the State of New York, United
@@ -217,7 +231,7 @@ export const ApunteTerms = () => {
 
                         <section>
                             <h2 className="text-2xl font-black text-white light:text-zinc-900 mb-3">
-                                9. Changes to These Terms
+                                10. Changes to These Terms
                             </h2>
                             <p>
                                 We may update these Terms. Material changes will be reflected here
@@ -228,7 +242,7 @@ export const ApunteTerms = () => {
 
                         <section>
                             <h2 className="text-2xl font-black text-white light:text-zinc-900 mb-3">
-                                10. Contact
+                                11. Contact
                             </h2>
                             <p>
                                 Questions about these Terms? Contact us at{' '}

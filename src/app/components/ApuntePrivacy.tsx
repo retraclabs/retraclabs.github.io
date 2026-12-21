@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft } from 'lucide-react';
+import { SyncExplainerLink } from './SyncExplainer';
 
 export const ApuntePrivacy = () => {
     return (
@@ -26,7 +27,7 @@ export const ApuntePrivacy = () => {
                     </h1>
 
                     <p className="text-zinc-400 light:text-zinc-600 font-mono font-bold mb-10">
-                        Last updated: November 10, 2026
+                        Last updated: December 21, 2026
                     </p>
 
                     <div className="space-y-10 text-zinc-300 light:text-zinc-700 font-medium leading-relaxed">
@@ -68,7 +69,9 @@ export const ApuntePrivacy = () => {
                                 Apunte has no analytics, no crash reporting, no telemetry, no update
                                 check, no account, and no login. It builds no profile, identifier, or
                                 advertising ID. Your audio, video, and transcripts are never
-                                transmitted anywhere. Live transcription listens to your
+                                transmitted anywhere, except, if you turn on sync, as encrypted files
+                                only your devices can open, written to the folder you chose. Live
+                                transcription listens to your
                                 microphone only while a session you started is running and, in the
                                 Mac's call mode, also to what other apps are playing, after you
                                 allow that in macOS's own prompt. What it hears is transcribed on
@@ -114,8 +117,8 @@ export const ApuntePrivacy = () => {
                                 <code>~/Library/Containers/com.retraclabs.apunte/</code>. On iPhone
                                 and iPad, it's Apunte's own app container, which iOS encrypts with
                                 Data Protection until you first unlock the device after it starts.
-                                Nothing leaves your device through any action of the app; exports
-                                and transfers, described below, go only where you send them.
+                                Nothing leaves your device through any action of the app; exports,
+                                transfers, and sync, described below, go only where you send them.
                             </p>
                             <ul className="list-disc pl-5 space-y-3 mt-4 marker:text-[#feb860] light:marker:text-amber-600">
                                 <li>
@@ -219,7 +222,8 @@ export const ApuntePrivacy = () => {
                                 <li>
                                     <strong className="text-white light:text-zinc-900 font-bold">You can
                                     send transcripts to your own devices with AirDrop or a cable;
-                                    Apunte never sends anything by itself.</strong> Sending makes one
+                                    Apunte never sends anything by itself, apart from the sync below,
+                                    which you turn on.</strong> Sending makes one
                                     encrypted file that opens only on your paired devices (pairing
                                     uses a one-time code shown on the sending device). It includes your
                                     notes, and a recording only if you switch that on. The file goes only where
@@ -227,6 +231,21 @@ export const ApuntePrivacy = () => {
                                     place you choose in the share sheet or save panel. It never passes
                                     through Retrac Labs. The keys that pair your devices stay in each
                                     device's keychain and are never synced.
+                                </li>
+                                <li>
+                                    <strong className="text-white light:text-zinc-900 font-bold">Optional
+                                    sync, off until you turn it on.</strong> Apunte writes one encrypted
+                                    file per transcript, and per recording if you turn on Include
+                                    Recordings, to a folder you choose, normally in iCloud Drive, and
+                                    reads what your other devices left there. Each file is encrypted on
+                                    your device with keys that exist only on your paired devices: Apple
+                                    stores the files but can't read them, and Retrac Labs never receives
+                                    them. Apple can see that the files exist, roughly how big they are,
+                                    and when they change. There's no recovery key: if you lose every
+                                    device, the synced copy can't be opened by anyone, including Retrac
+                                    Labs. Turning sync off offers to delete the files. For a
+                                    plain-language explanation, see{' '}
+                                    <SyncExplainerLink className="text-cyan-400 light:text-cyan-700 hover:text-cyan-300 light:hover:text-cyan-800" />.
                                 </li>
                             </ul>
                         </section>
@@ -243,7 +262,8 @@ export const ApuntePrivacy = () => {
                                 mode, only while a session is running, and only so the other side of
                                 a call or meeting can be transcribed alongside your microphone.
                                 Nothing is captured outside a session you started, and Apunte never
-                                sends any of it anywhere. Recording other people may require their
+                                sends any of it anywhere, except, if you turn on sync, as encrypted
+                                files only your devices can open. Recording other people may require their
                                 consent where you or they are; see the Terms of Use.
                             </p>
                             <p className="mt-4">
@@ -350,6 +370,16 @@ export const ApuntePrivacy = () => {
                                 otherwise. Deleting the Apunte app removes its container and
                                 everything inside it.
                             </p>
+                            <p className="mt-4">
+                                If you turn on sync, deleting a transcript deletes its encrypted copy,
+                                and its recording's, from the sync folder, leaving a small encrypted
+                                marker that tells your other devices to delete it too. How long audio
+                                is kept is set on each device: erasing a recording on one device, by
+                                hand or automatically, doesn't erase it from the sync folder or from
+                                your other devices. Deleting the app doesn't delete the sync folder;
+                                turning sync off offers to delete Apunte's files there, and you can
+                                delete the folder yourself at any time.
+                            </p>
                         </section>
 
                         <section>
@@ -362,7 +392,7 @@ export const ApuntePrivacy = () => {
                                 iPhone and iPad, that run entirely on your device and never connect
                                 to anything. Apunte uses no third-party SDKs that
                                 collect or send data, and no ad networks, data brokers, or analytics
-                                providers. The only third party involved is Apple, in five
+                                providers. The only third party involved is Apple, in six
                                 operating-system roles:
                             </p>
                             <ul className="list-disc pl-5 space-y-3 mt-4 marker:text-[#feb860] light:marker:text-amber-600">
@@ -408,6 +438,15 @@ export const ApuntePrivacy = () => {
                                     pick in the share sheet or save panel is your choice, as with any
                                     file you save. Either way, Apunte encrypts the file before handing
                                     it over and never connects to anything itself.
+                                </li>
+                                <li>
+                                    <strong className="text-white light:text-zinc-900 font-bold">Sync.</strong>{' '}
+                                    If you turn on sync, iCloud Drive, an Apple operating-system
+                                    function governed by Apple's privacy policy, stores the encrypted
+                                    files in the folder you chose and carries them between your
+                                    devices. A folder you pick somewhere else is your choice, as with
+                                    any file you save. Either way, Apunte encrypts each file before
+                                    writing it and never connects to anything itself.
                                 </li>
                             </ul>
                             <p className="mt-4">

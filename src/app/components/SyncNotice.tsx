@@ -5,19 +5,21 @@ import { useLanguage, useStrings } from '../i18n/context';
 import { hashFor } from '../i18n/route';
 import { SYNC_EXPLAINER_PATH } from './SyncExplainer';
 
-/* "Changes Regarding Your Data": a small card in the bottom-right corner, and
+/* "Apunte Now Syncs, Locked": a small card in the bottom-right corner, and
    across the bottom of the screen on a phone. It doesn't block the page, it
    shows until the visitor presses either button, and then it's gone for good
-   in that browser. Its words are in i18n/strings.ts → syncNotice.
+   in that browser. Its words are in i18n/strings.ts → syncNotice, from
+   Sync Statement.md → "At Launch".
 
    Closing it saves one value in the browser's local storage: this notice's ID,
    under STORAGE_KEY. No cookie, no visitor ID, and nothing is sent anywhere;
    the privacy policy's "Cookies and Website Analytics" section says so. When
-   it's time for a new notice (the "Apunte Now Syncs, Locked" card at launch,
-   in Sync Statement.md), give it a new NOTICE_ID, so people who closed this one
-   see the new one once. See MAINTAINING.md → "The Notice Card". */
+   it's time for a new notice, give it a new NOTICE_ID, so people who closed
+   this one see the new one once. 'sync-notice-1' was the card before launch,
+   "Changes Regarding Your Data" (2026-11-07 to 2026-12-21). See
+   MAINTAINING.md → "The Notice Card". */
 
-const NOTICE_ID = 'sync-notice-1';
+const NOTICE_ID = 'sync-launch-1';
 const STORAGE_KEY = 'retraclabs.notice';
 
 /** Long enough that the page has drawn and the hero has started, so the card
@@ -105,7 +107,7 @@ export const SyncNotice = ({ path }: { path: string }) => {
                 onClick={close}
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 [@media(max-height:37.5rem)]:py-1.5 rounded-xl bg-cyan-400 text-black text-sm font-black border-2 border-cyan-400 hover:bg-yellow-400 hover:border-yellow-400 transition-colors"
               >
-                {t.howItWillWork}
+                {t.howItWorks}
                 {/* The explainer isn't translated yet: say so before the click. */}
                 {t.explainerInEnglish ? <span className="font-bold opacity-70">· {t.explainerInEnglish}</span> : null}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

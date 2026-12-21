@@ -90,14 +90,13 @@ const en = {
    *  words are Jarred's, from ~/Documents/RetracLabs/Sync Statement.md; change
    *  them there first. */
   syncNotice: {
-    title: 'Changes Regarding Your Data',
+    title: 'Apunte Now Syncs, Locked',
     body:
-      'Nothing changes unless you turn it on. Optional sync is coming to our apps, so your data can ' +
-      'follow you between your iPhone, iPad, and Mac. Your data will be locked on your device before it ' +
-      'reaches iCloud, and only your own devices will have the key. Apple will store it but can\'t read ' +
-      'it, and neither can we, even if a court orders Apple to hand it over. Everything the apps do with ' +
-      'your data still happens on your device.',
-    howItWillWork: 'How It Will Work',
+      'Your transcripts can now follow you between your iPhone, iPad, and Mac, if you turn sync on. ' +
+      'They\'re locked on your device before they reach iCloud, and only your own devices have the key. ' +
+      'Apple stores them but can\'t read them, and neither can we, even if a court orders Apple to hand ' +
+      'them over.',
+    howItWorks: 'How It Works',
     gotIt: 'Got It',
     /** Beside the button while the explainer page is English only. English
      *  needs none. */
@@ -198,14 +197,13 @@ const es: Strings = {
   },
   /* Draft from Sync Statement.md, not yet reviewed by Jarred (2026-11-06). */
   syncNotice: {
-    title: 'Cambios sobre tus datos',
+    title: 'Apunte ya se sincroniza, bajo llave',
     body:
-      'Nada cambia a menos que lo actives. La sincronización opcional llegará a nuestras apps, para que ' +
-      'tus datos te acompañen entre tu iPhone, iPad y Mac. Tus datos quedarán bajo llave en tu ' +
-      'dispositivo antes de llegar a iCloud, y solo tus propios dispositivos tendrán la llave. Apple los ' +
-      'guardará, pero no podrá leerlos, y nosotros tampoco, aunque un juez le ordene a Apple ' +
-      'entregarlos. Todo lo que las apps hacen con tus datos sigue ocurriendo en tu dispositivo.',
-    howItWillWork: 'Cómo funcionará',
+      'Tus transcripciones ahora pueden ir contigo entre tu iPhone, iPad y Mac, si activas la ' +
+      'sincronización. Se cierran bajo llave en tu dispositivo antes de llegar a iCloud, y solo tus ' +
+      'propios dispositivos tienen la llave. Apple las guarda, pero no puede leerlas, y nosotros ' +
+      'tampoco, aunque un juez le ordene a Apple entregarlas.',
+    howItWorks: 'Cómo funciona',
     gotIt: 'Entendido',
     explainerInEnglish: '',
   },

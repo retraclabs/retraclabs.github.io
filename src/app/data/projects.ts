@@ -125,6 +125,14 @@ import amparoIcon from '../assets/amparo/icon.webp';
 /** How wide a card sits in the six-column Lab grid. See LabSection.tsx. */
 export type ProjectSpan = 'full' | 'two-thirds' | 'half' | 'third';
 
+/** A line in a version list: its words, or its words and a link under them to
+ *  a page on this site, such as the sync line's "How It Works". The `href` is
+ *  the English address ('#/sync'); the page adds the visitor's language. */
+export type Feature = string | { text: string; link: { label: string; href: string } };
+
+/** The words of a version-list line, without its link. */
+export const featureText = (feature: Feature) => (typeof feature === 'string' ? feature : feature.text);
+
 export type Project = {
   slug: string;
   /** Slugs a shipped app used before it was renamed. Old links still open its
@@ -162,15 +170,19 @@ export type Project = {
    *  known next one. Renders the "what you have now / what is coming" pair. */
   version?: {
     current: string;
-    currentFeatures: string[];
-    next: string;
-    nextFeatures: string[];
+    currentFeatures: Feature[];
+    /** Leave `next` out when nothing coming to `platform` is worth announcing
+     *  yet, and give it `nextFeatures: []`. The Next Version card then lists
+     *  only the `alsoOn` platform's next version, or, without one, doesn't
+     *  appear at all. */
+    next?: string;
+    nextFeatures: Feature[];
     /** The numbers of the `alsoOn` platform, when it counts its own versions:
      *  Apunte for iPhone and iPad was at 1.1.1 when the Mac was at 1.6. With
      *  it, every number on the page is labeled with its platform, and its
      *  `nextFeatures` join the Next Version list, each labeled too. The
      *  features above are then `platform`'s. */
-    alsoOn?: { current: string; next: string; nextFeatures: string[] };
+    alsoOn?: { current: string; next: string; nextFeatures: Feature[] };
   };
   appStoreUrl?: string;
   /** Where "Ask About This" goes, for a project with a contact form of its
@@ -529,7 +541,7 @@ export const projects: Project[] = [
     appStoreUrl: 'https://apps.apple.com/us/app/apunte/id6802142206',
     alsoOn: { platform: 'iOS' },
     summary:
-      'Transcription that never leaves your device. Your recordings, your calls, your words. No uploads, no account, no network.',
+      'Transcription on your device. Your recordings, your calls, your words. No account, no network, and sync only your devices can unlock.',
     description:
       'Apunte turns audio and video into accurate, timestamped transcripts entirely on your Mac, iPhone, or iPad. ' +
       'Drop in a voice memo, an interview, a lecture, a video — if your device can play it, Apunte can read it. ' +
@@ -540,14 +552,19 @@ export const projects: Project[] = [
       'library-wide search, live transcription, formatted export, and audio clips, as a subscription or a ' +
       'one-time lifetime purchase. The app is in English and Spanish, and locks with Touch ID or Face ID.',
     highlights: [
-      'No network access, and on the Mac you can verify it: the app ships without the network entitlement, so it cannot upload your audio. Check it yourself in Terminal.',
+      'No network access, and on the Mac you can verify it: the app ships without the network entitlement, so it cannot send your audio anywhere itself. Check it yourself in Terminal. With sync on, only locked files reach iCloud, and only your devices can open them.',
       'Accurate on real recordings: on a 64-minute, two-person conversation it captured the same content as MacWhisper, keeping hesitations and false starts rather than smoothing them away.',
       'Live, for the room or the call: words appear as people speak, and on the Mac a call on headphones puts both sides in one transcript. The recording stays on your device so you can check any line against it.',
       'A free tier that\'s actually complete: transcription, editing, playback, the lock, every look, and export to plain text, timestamped text, JSON, or the recording itself are free. JSON carries everything, so your work is never locked in.',
     ],
     version: {
-      current: '1.6',
+      current: '1.7',
       currentFeatures: [
+        {
+          text: 'Sync with your iPhone, iPad, and other Macs through your own iCloud Drive, locked on your device with a key only your devices have, recordings optional',
+          // The "Sync, Locked" explainer (SyncExplainer.tsx → SYNC_EXPLAINER_PATH).
+          link: { label: 'How It Works', href: '#/sync' },
+        },
         'An overall summary at the end of a long recording\'s summary: a short overview, the main points from start to finish, and the action items in one list, each linked to the moment it came from',
         'Dates, times, and captions easier to read in every look, and at full strength with Increase Contrast',
         'Your own notes in a pane beside the transcript: type while you listen, and each note lands at the moment you started typing, live or on playback',
@@ -556,18 +573,15 @@ export const projects: Project[] = [
         'A live session that survives a crash: the recording and your notes come back the next time Apunte opens',
         'Live transcription from the microphone, or from a call or meeting on headphones with both sides in one transcript, each line labeled Me or Others',
         'Identify Speakers: Apunte tells the voices in a recording apart on your Mac, iPhone, or iPad and numbers them, and you name each person once',
-        'Send transcripts to your iPhone, iPad, or another Mac with AirDrop or a cable: one encrypted file that only your own devices can open, with no cloud and no account',
-        'Export to plain text, timestamped text, JSON, SubRip, WebVTT, CSV, Markdown, HTML, PDF, and Word, or the recording itself, free',
+        'Send transcripts to your iPhone, iPad, or another Mac with AirDrop or a cable: one encrypted file that only your own devices can open, with no account',
       ],
-      next: '1.7',
-      nextFeatures: [
-        'Automatic sync between your devices, through your own iCloud Drive, in sealed files only your devices can open',
-      ],
+      // Nothing coming in Mac 1.8 is worth announcing (2026-12-21), so no `next`.
+      nextFeatures: [],
       alsoOn: {
-        current: '1.2',
-        next: '1.3',
+        current: '1.3.1',
+        next: '1.4',
         nextFeatures: [
-          'An overall summary on iPhone and iPad: a long recording\'s summary ends with one for the whole of it, each point linked to the moment it came from',
+          'A language choice when you record or import on iPhone and iPad, so a conversation in Spanish or English is transcribed in its own language, whatever language your phone is in',
         ],
       },
     },

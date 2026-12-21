@@ -1,11 +1,13 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, ArrowUpRight, CheckCircle2, FlaskConical, Sparkles } from 'lucide-react';
-import { Project, projects, isAnnounced, isMacOnly, isShipped, platformsOf } from '../data/projects';
-import { ACCENTS } from '../data/accents';
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, FlaskConical, Sparkles } from 'lucide-react';
+import { Feature, Project, featureText, projects, isAnnounced, isMacOnly, isShipped, platformsOf } from '../data/projects';
+import { ACCENTS, type AccentStyle } from '../data/accents';
+import type { Language } from '../data/languages';
 import { getLabNotesFor, localizeNote } from '../labNotes';
 import { useLanguage, useStrings } from '../i18n/context';
 import { appLanguage, localizeProject } from '../i18n/projects';
+import { hashFor } from '../i18n/route';
 import { AccentGlow } from './AccentGlow';
 import { ProjectIcon } from './ProjectIcon';
 import { ScreenshotGallery } from './ScreenshotGallery';
@@ -13,6 +15,24 @@ import { ScreenshotGallery } from './ScreenshotGallery';
 type ProjectDetailProps = {
   project: Project;
 };
+
+/** A version-list line: its words, and its link on a line of its own under
+ *  them, in the page's language (the sync line's "How It Works"). */
+const FeatureLine = ({ feature, accent, language }: { feature: Feature; accent: AccentStyle; language: Language }) =>
+  typeof feature === 'string' ? (
+    <span>{feature}</span>
+  ) : (
+    <span>
+      {feature.text}
+      <a
+        href={hashFor(language, feature.link.href)}
+        className={'mt-1.5 flex w-fit items-center gap-1.5 font-mono font-black text-sm hover:underline underline-offset-4 ' + accent.text}
+      >
+        {feature.link.label}
+        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+      </a>
+    </span>
+  );
 
 export const ProjectDetail = ({ project: english }: ProjectDetailProps) => {
   const { language } = useLanguage();
@@ -36,24 +56,28 @@ export const ProjectDetail = ({ project: english }: ProjectDetailProps) => {
   const second = project.version?.alsoOn && project.alsoOn
     ? { name: platformName(project.alsoOn.platform), ...project.version.alsoOn }
     : null;
-  const numbers = (which: 'current' | 'next') =>
-    project.version
-      ? second
-        ? [
-            { label: platformName(project.platform), value: project.version[which] },
-            { label: second.name, value: second[which] },
-          ]
-        : [{ label: null, value: project.version[which] }]
-      : [];
+  // A platform with nothing announced for its next version has no `next`
+  // (the Mac after 1.7), so its number and features drop out of that card.
+  const numbers = (which: 'current' | 'next') => {
+    if (!project.version) return [];
+    const all: { label: string | null; value?: string }[] = second
+      ? [
+          { label: platformName(project.platform), value: project.version[which] },
+          { label: second.name, value: second[which] },
+        ]
+      : [{ label: null, value: project.version[which] }];
+    return all.filter((number): number is { label: string | null; value: string } => Boolean(number.value));
+  };
   const comingFeatures = project.version
     ? [
-        ...project.version.nextFeatures.map((feature) => ({
+        ...(project.version.next ? project.version.nextFeatures : []).map((feature) => ({
           feature,
           label: second ? `${platformName(project.platform)} ${project.version!.next}` : null,
         })),
         ...(second ? second.nextFeatures.map((feature) => ({ feature, label: `${second.name} ${second.next}` })) : []),
       ]
     : [];
+  const nextNumbers = numbers('next');
   // Unannounced projects have no page to link to, so they stay off this list.
   const relatedProjects = projects.filter(
     (item) => item.slug !== project.slug && isAnnounced(item),
@@ -191,7 +215,7 @@ export const ProjectDetail = ({ project: english }: ProjectDetailProps) => {
         {project.version ? (
           /* A shipped app gets a straight comparison: what is on your Mac now
              against what the next build adds, instead of a vague roadmap. */
-          <section lang={inEnglish('version')} className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+          <section lang={inEnglish('version')} className={'grid grid-cols-1 gap-6 mt-6' + (nextNumbers.length ? ' lg:grid-cols-2' : '')}>
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -212,14 +236,15 @@ export const ProjectDetail = ({ project: english }: ProjectDetailProps) => {
               <p lang={language} className="text-sm text-zinc-400 light:text-zinc-600 font-mono mb-6">{t.project.shippingToday}</p>
               <div className="space-y-4">
                 {project.version.currentFeatures.map((feature) => (
-                  <div key={feature} className="flex gap-3 text-zinc-300 light:text-zinc-700 font-medium">
+                  <div key={featureText(feature)} className="flex gap-3 text-zinc-300 light:text-zinc-700 font-medium">
                     <CheckCircle2 className={'w-5 h-5 mt-0.5 shrink-0 ' + accent.text} />
-                    <span>{feature}</span>
+                    <FeatureLine feature={feature} accent={accent} language={language} />
                   </div>
                 ))}
               </div>
             </motion.div>
 
+            {nextNumbers.length ? (
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -229,7 +254,7 @@ export const ProjectDetail = ({ project: english }: ProjectDetailProps) => {
               <div className="flex flex-wrap items-baseline justify-between gap-3 mb-2">
                 <h2 lang={language} className="text-2xl font-black text-white light:text-zinc-900">{t.project.nextVersion}</h2>
                 <div className="flex flex-wrap gap-2">
-                  {numbers('next').map(({ label, value }) => (
+                  {nextNumbers.map(({ label, value }) => (
                     <span key={value + label} className="px-3 py-1 rounded-full bg-zinc-800 light:bg-zinc-100 text-zinc-400 light:text-zinc-600 font-mono font-black text-sm">
                       {label ? <span lang={language} className="font-bold">{label} </span> : null}
                       {value}
@@ -240,7 +265,7 @@ export const ProjectDetail = ({ project: english }: ProjectDetailProps) => {
               <p lang={language} className="text-sm text-zinc-400 light:text-zinc-600 font-mono mb-6">{t.project.notShippedYet}</p>
               <div className="space-y-4">
                 {comingFeatures.map(({ feature, label }) => (
-                  <div key={feature} className="flex gap-3 text-zinc-400 light:text-zinc-600 font-medium">
+                  <div key={featureText(feature)} className="flex gap-3 text-zinc-400 light:text-zinc-600 font-medium">
                     <Sparkles className="w-5 h-5 mt-0.5 shrink-0 text-zinc-600 light:text-zinc-400" />
                     <span>
                       {label ? (
@@ -248,12 +273,13 @@ export const ProjectDetail = ({ project: english }: ProjectDetailProps) => {
                           {label}
                         </span>
                       ) : null}
-                      {feature}
+                      <FeatureLine feature={feature} accent={accent} language={language} />
                     </span>
                   </div>
                 ))}
               </div>
             </motion.div>
+            ) : null}
           </section>
         ) : (
           <section className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">

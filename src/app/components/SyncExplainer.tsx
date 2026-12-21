@@ -4,11 +4,13 @@ import { ArrowLeft, Lock } from 'lucide-react';
 import { ACCENTS } from '../data/accents';
 import type { Language } from '../data/languages';
 import { useLanguage } from '../i18n/context';
+import { hashFor } from '../i18n/route';
 import { LabNoteAccent, Section } from '../labNotes/kit';
 import { AccentGlow } from './AccentGlow';
 
-/* "Sync, Locked": what optional sync will be, before any app has it. The
-   "Changes Regarding Your Data" card (SyncNotice.tsx) links here.
+/* "Sync, Locked": how optional sync works. The "Apunte Now Syncs, Locked"
+   card (SyncNotice.tsx) links here, and so do the Retrac Labs privacy policy,
+   Apunte's privacy policy, and the sync line on Apunte's page.
 
    The words are Jarred's, approved 2026-11-06, from
    ~/Documents/RetracLabs/Sync Statement.md, and every sentence stays inside
@@ -16,15 +18,28 @@ import { AccentGlow } from './AccentGlow';
    statement first and copy it here, so the two never disagree. The Spanish
    (2026-11-29) is in the statement too, under the English.
 
-   It's written in the future tense because no app syncs yet. The day the first
-   one ships sync: change "will" to the present in both languages, name the
-   app, and link this page from that app's page and from the privacy policy
-   (Sync Statement.md → "At Launch").
+   Apunte has synced since Mac 1.7 and iOS 1.3.1, and this page moved from the
+   future tense to the present on 2026-12-21. When another app ships sync,
+   name it here in both languages (statement first), and link this page from
+   that app's page and its privacy policy. "Can't, Not Won't" and "no lo
+   haremos" are the motto, not a future tense: they stay.
 
    Built from the lab notes' pieces so it reads like the rest of the site. */
 
 /** The page's address, shared with the card that links to it. */
 export const SYNC_EXPLAINER_PATH = '#/sync';
+
+/** A link here from the legal pages, which are in English everywhere: its
+ *  words are English like theirs, and on the Spanish site it opens this page
+ *  in Spanish (#/es/sync). */
+export const SyncExplainerLink = ({ className }: { className: string }) => {
+  const { language } = useLanguage();
+  return (
+    <a href={hashFor(language, SYNC_EXPLAINER_PATH)} hrefLang={language === 'en' ? undefined : language} className={className}>
+      Sync, Locked
+    </a>
+  );
+};
 
 const accent = ACCENTS.cyan;
 
@@ -39,9 +54,7 @@ const COPY: Record<
     back: 'Back to Retrac Labs',
     eyebrow: 'Changes Regarding Your Data',
     title: 'Sync, Locked',
-    intro:
-      "None of our apps sync today. Optional sync is coming, starting with Apunte. Here's how it will work, " +
-      'so you know before it arrives.',
+    intro: "Apunte syncs now, on Mac, iPhone, and iPad, and our other apps may follow. Here's how it works.",
     sections: [
       {
         title: 'The Short Version',
@@ -65,7 +78,8 @@ const COPY: Record<
         body:
           'Apple can see that you have an Apple Account and our app, when your devices sync, and roughly how ' +
           "much is stored. It can't see anything you made: your transcripts, recordings, notes, titles, names, " +
-          'or snippets.',
+          'or snippets. If you turn on Include Recordings, your recordings travel the same way, locked; each ' +
+          'device chooses for itself.',
       },
       {
         title: "Why Apple Can't Just Open It",
@@ -73,7 +87,7 @@ const COPY: Record<
           'Apple publishes the rules it follows when police or courts ask for data. Those rules say Apple ' +
           "doesn't have the keys to data that's locked end to end, so it can't hand over what's inside. Most " +
           "iCloud data isn't locked that way unless you turn on a setting called Advanced Data Protection, " +
-          "which most people haven't, and which new accounts in the UK can't turn on. So our apps will lock " +
+          "which most people haven't, and which new accounts in the UK can't turn on. So our apps lock " +
           'your data themselves, before iCloud ever sees it, whatever your settings are.',
       },
       {
@@ -93,7 +107,7 @@ const COPY: Record<
       {
         title: "If You'd Rather Keep Everything off the Cloud",
         body:
-          'Leave sync off and nothing changes. Apunte for Mac will still have no way to connect to the ' +
+          'Leave sync off and nothing changes. Apunte for Mac still has no way to connect to the ' +
           'internet: sync works through your iCloud Drive folder, the same way any file you save there is ' +
           "carried, not through a connection of Apunte's own. And you can keep sending transcripts between your " +
           'devices with AirDrop or a cable, as you can today.',
@@ -113,8 +127,8 @@ const COPY: Record<
     eyebrow: 'Cambios sobre tus datos',
     title: 'Sincronización bajo llave',
     intro:
-      'Ninguna de nuestras apps se sincroniza hoy. La sincronización opcional está en camino, empezando por ' +
-      'Apunte. Así es como funcionará, para que lo sepas antes de que llegue.',
+      'Apunte ya se sincroniza en Mac, iPhone y iPad, y nuestras otras apps podrían hacerlo después. Así es como ' +
+      'funciona.',
     sections: [
       {
         title: 'La versión corta',
@@ -139,7 +153,8 @@ const COPY: Record<
         body:
           'Apple puede ver que tienes una Cuenta de Apple y nuestra app, cuándo se sincronizan tus dispositivos ' +
           'y más o menos cuánto hay guardado. No puede ver nada de lo que tú creaste: tus transcripciones, ' +
-          'grabaciones, notas, títulos, nombres ni fragmentos.',
+          'grabaciones, notas, títulos, nombres ni fragmentos. Si activas «Incluir grabaciones», tus grabaciones ' +
+          'viajan de la misma forma, bajo llave; cada dispositivo lo decide por su cuenta.',
       },
       {
         title: 'Por qué Apple no puede simplemente abrirla',
@@ -148,7 +163,7 @@ const COPY: Record<
           'dicen que Apple no tiene las llaves de los datos cifrados de extremo a extremo, así que no puede ' +
           'entregar lo que hay dentro. La mayoría de los datos de iCloud no están cifrados así a menos que ' +
           'actives un ajuste llamado Protección de datos avanzada, que la mayoría de las personas no ha activado ' +
-          'y que las cuentas nuevas del Reino Unido no pueden activar. Por eso nuestras apps cerrarán tus datos ' +
+          'y que las cuentas nuevas del Reino Unido no pueden activar. Por eso nuestras apps cierran tus datos ' +
           'bajo llave por su cuenta, antes de que iCloud los vea, sin importar tu configuración.',
       },
       {
@@ -169,7 +184,7 @@ const COPY: Record<
       {
         title: 'Si prefieres mantener todo fuera de la nube',
         body:
-          'Deja la sincronización desactivada y nada cambia. Apunte para Mac seguirá sin forma de conectarse a ' +
+          'Deja la sincronización desactivada y nada cambia. Apunte para Mac sigue sin forma de conectarse a ' +
           'internet: la sincronización funciona a través de tu carpeta de iCloud Drive, igual que viaja ' +
           'cualquier archivo que guardes ahí, no mediante una conexión propia de Apunte. Y puedes seguir ' +
           'enviando transcripciones entre tus dispositivos con AirDrop o un cable, como hoy.',

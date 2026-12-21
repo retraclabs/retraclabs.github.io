@@ -17,6 +17,8 @@
    Spanish style: sentence case, no comma before "y", and the Mexican usage the
    apps themselves use. See MAINTAINING.md → "Languages". */
 
+import type { Feature } from './projects';
+
 export type ProjectText = {
   teaser?: string;
   summary?: string;
@@ -25,8 +27,9 @@ export type ProjectText = {
   nextSteps?: string[];
   price?: string;
   requires?: string;
-  /** Only the words: version numbers come from projects.ts. */
-  version?: { currentFeatures: string[]; nextFeatures: string[]; alsoOn?: { nextFeatures: string[] } };
+  /** Only the words: version numbers come from projects.ts. A line with a
+   *  link gives its link's label in Spanish too, and the same English href. */
+  version?: { currentFeatures: Feature[]; nextFeatures: Feature[]; alsoOn?: { nextFeatures: Feature[] } };
 };
 
 export type ProjectTranslation = ProjectText & {
@@ -105,7 +108,7 @@ export const PROJECTS_ES: Record<string, ProjectTranslation> = {
   apunte: {
     teaser: 'Convierte audio, video y conversaciones en vivo en texto, por completo en tu dispositivo.',
     summary:
-      'Transcripción que nunca sale de tu dispositivo. Tus grabaciones, tus llamadas, tus palabras. Sin subidas, sin cuenta, sin red.',
+      'Transcripción en tu dispositivo. Tus grabaciones, tus llamadas, tus palabras. Sin cuenta, sin red y con una sincronización que solo tus dispositivos pueden abrir.',
     description:
       'Apunte convierte audio y video en transcripciones precisas y con marcas de tiempo, por completo en tu Mac, iPhone o iPad. ' +
       'Suelta una nota de voz, una entrevista, una clase o un video: si tu dispositivo puede reproducirlo, Apunte puede ' +
@@ -116,7 +119,7 @@ export const PROJECTS_ES: Record<string, ProjectTranslation> = {
       'Premium agrega nombres de hablantes, resúmenes, búsqueda en toda la biblioteca, transcripción en vivo y ' +
       'exportación con formato, como suscripción o como compra única de por vida.',
     highlights: [
-      'Sin acceso a la red, y en la Mac puedes comprobarlo: la app no tiene el permiso de red, así que no puede subir tu audio. Verifícalo en Terminal.',
+      'Sin acceso a la red, y en la Mac puedes comprobarlo: la app no tiene el permiso de red, así que por sí misma no puede enviar tu audio a ningún lado. Verifícalo en Terminal. Con la sincronización activada, a iCloud solo llegan archivos bajo llave, y solo tus dispositivos pueden abrirlos.',
       'Precisa con grabaciones reales: en una conversación de 64 minutos entre dos personas capturó el mismo contenido que MacWhisper, y conservó las vacilaciones y los arranques en falso en lugar de suavizarlos.',
       'En vivo, para la sala o la llamada: las palabras aparecen mientras la gente habla, y en la Mac una llamada con audífonos pone ambos lados en una sola transcripción. La grabación se queda en tu dispositivo para que puedas cotejar cualquier línea con ella.',
       'Una versión gratuita de verdad completa: la transcripción, la edición, la reproducción y la exportación a texto sin formato, texto con marcas de tiempo y JSON son gratis. El JSON lo lleva todo, así que tu trabajo nunca queda atrapado.',
@@ -315,6 +318,49 @@ export const PROJECTS_ES: Record<string, ProjectTranslation> = {
           alsoOn: {
             nextFeatures: [
               'Un resumen de toda la grabación en iPhone y iPad: el resumen de una grabación larga termina con uno de toda ella, con cada punto enlazado al momento del que proviene',
+            ],
+          },
+        },
+      },
+      // Apunte 1.7 on the Mac and 1.3.1 on iPhone and iPad: sync (on the site 2026-12-21). Nothing coming
+      // to the Mac is announced (no `next` in projects.ts); coming next is iOS 1.4's language choice.
+      '1.7': {
+        description:
+          'Apunte convierte audio y video en transcripciones precisas y con marcas de tiempo, por completo en tu Mac, iPhone o iPad. ' +
+          'Suelta una nota de voz, una entrevista, una clase o un video: si tu dispositivo puede reproducirlo, Apunte puede ' +
+          'transcribirlo. O transcribe en vivo: la sala en la que estás, o una llamada o reunión con audífonos, con ' +
+          'ambos lados en una sola transcripción.\n\n' +
+          'En la Mac, no tiene el permiso de red saliente, así que el propio código de la app no puede abrir una conexión de red. ' +
+          'No tienes que creerlo a ciegas: compruébalo en la app firmada con codesign. La transcripción y la ' +
+          'exportación de la grabación misma son gratuitas; Premium agrega nombres de hablantes, resúmenes, búsqueda ' +
+          'en toda la biblioteca, transcripción en vivo, exportación con formato y clips de audio, como suscripción o ' +
+          'como compra única de por vida. La app está en español y en inglés, y se bloquea con Touch ID o Face ID.',
+        highlights: [
+          'Sin acceso a la red, y en la Mac puedes comprobarlo: la app no tiene el permiso de red, así que por sí misma no puede enviar tu audio a ningún lado. Verifícalo en Terminal. Con la sincronización activada, a iCloud solo llegan archivos bajo llave, y solo tus dispositivos pueden abrirlos.',
+          'Precisa con grabaciones reales: en una conversación de 64 minutos entre dos personas capturó el mismo contenido que MacWhisper, y conservó las vacilaciones y los arranques en falso en lugar de suavizarlos.',
+          'En vivo, para la sala o la llamada: las palabras aparecen mientras la gente habla, y en la Mac una llamada con audífonos pone ambos lados en una sola transcripción. La grabación se queda en tu dispositivo para que puedas cotejar cualquier línea con ella.',
+          'Una versión gratuita de verdad completa: la transcripción, la edición, la reproducción, el bloqueo, todos los estilos y la exportación a texto sin formato, texto con marcas de tiempo, JSON o la grabación misma son gratis. El JSON lo lleva todo, así que tu trabajo nunca queda atrapado.',
+        ],
+        version: {
+          currentFeatures: [
+            {
+              text: 'Sincroniza con tu iPhone, iPad y otras Mac a través de tu propio iCloud Drive, bajo llave en tu dispositivo con una llave que solo tienen tus dispositivos; las grabaciones, si quieres',
+              link: { label: 'Cómo funciona', href: '#/sync' },
+            },
+            'Un resumen de toda la grabación al final del resumen de una grabación larga: una breve visión general, los puntos principales de principio a fin y las tareas pendientes en una sola lista, cada uno enlazado al momento del que proviene',
+            'Fechas, horas y textos secundarios más fáciles de leer en todos los estilos, y con toda su intensidad con Aumentar contraste',
+            'Tus propias notas en un panel junto a la transcripción: escribe mientras escuchas y cada nota queda en el momento en que empezaste a escribir, en vivo o al reproducir',
+            'Una oferta para transcribir cuando empieza una llamada en FaceTime, Zoom o tu navegador: un clic, y modo de llamada si usas audífonos',
+            'Buscar y reemplazar, y correcciones guardadas para las palabras que Apunte suele escribir mal',
+            'Una sesión en vivo que sobrevive a un cierre inesperado: la grabación y tus notas vuelven la próxima vez que abres Apunte',
+            'Transcripción en vivo desde el micrófono, o desde una llamada o reunión con audífonos, con ambos lados en una sola transcripción y cada línea etiquetada como Yo u Otros',
+            'Identificar hablantes: Apunte distingue las voces de una grabación en tu Mac, iPhone o iPad y las numera, y tú nombras a cada persona una vez',
+            'Envía transcripciones a tu iPhone, iPad u otra Mac con AirDrop o un cable: un solo archivo cifrado que solo tus dispositivos pueden abrir, sin cuenta',
+          ],
+          nextFeatures: [],
+          alsoOn: {
+            nextFeatures: [
+              'Elegir el idioma al grabar o importar en iPhone y iPad, para que una conversación en español o en inglés se transcriba en su propio idioma, sea cual sea el idioma de tu teléfono',
             ],
           },
         },
