@@ -1014,9 +1014,9 @@ export const projects: Project[] = [
     summary:
       'Your clipboard, with a memory. Hang screenshots on a clothesline above every window, drag them anywhere, and keep everything on your Mac.',
     description:
-      'The Clothesline, new in 2.1, is a line across the top of your screen, above every window. Screenshots ' +
+      'The Clothesline is a line across the top of your screen, above every window. Screenshots ' +
       'hang on it the moment you take them, ready to drag into any chat, document, or upload, and anything you ' +
-      'drag toward the top of the screen hangs there too.\n\n' +
+      'drag into the menu bar hangs there too.\n\n' +
       'Retazo keeps everything you copy and puts it one click or one shortcut away. Press ⌃⌘V in any app, pick a ' +
       'clip, and ⌘V pastes it right where you were. Screenshots are saved with the text inside them, read on your ' +
       'Mac, so a search finds them. Snippets hold the text you retype, and they work in the Shortcuts app too.\n\n' +
@@ -1033,10 +1033,13 @@ export const projects: Project[] = [
       'No network access, verifiable: the app ships without the network entitlement, so it cannot send your clipboard anywhere. Check it yourself in Terminal.',
     ],
     version: {
-      current: '2.1',
+      current: '2.2',
       currentFeatures: [
+        'Retazo in Spanish, Shortcuts actions included: it follows your Mac\'s language, or you can choose Spanish for Retazo alone',
+        'The Clothesline comes down when you press ⌃⌘L or drag something into the menu bar, and at the top edge of the screen only if you turn that on',
+        'Mission Control hides the Clothesline, clicks pass through its empty parts to the windows underneath, and it goes back up soon after the pointer leaves its cards',
         'The Clothesline: screenshots and clips hang on a line across the top of your screen, above every window, ready to drag into any app',
-        'Drag anything toward the top of the screen to hang it, or right-click any clip or snippet and choose Hang on Clothesline',
+        'Drag anything into the menu bar to hang it, or right-click any clip or snippet and choose Hang on Clothesline',
         'Drag clips straight from the panel and the History window into chats, documents, and uploads',
         'A watched screenshots folder, so every screenshot you save hangs on its own',
         'Clipboard history in your menu bar: text, links, code, and images, each one click from your clipboard again',
@@ -1047,14 +1050,11 @@ export const projects: Project[] = [
         'Three skins (Glass, Tech, and Notepad), each with its own light and dark design, plus Liquid Glass on macOS 26',
         'Password manager copies skipped, Pause Capture, Auto-Forget, one-time codes that fade, and tracking tags removed from links',
       ],
-      next: '2.2',
-      // From 2.2's What's New (Retazo's Marketing/App Store Listing.md). Snippet
-      // sync moves to 2.3: when 2.2 ships, it becomes `current` and sync comes
-      // back here as 2.3's.
+      next: '2.3',
+      // 2.3's words follow its approved What's New (Retazo's Marketing/App Store
+      // Listing.md). The changes for its release day are in Website Drafts 2.3.md.
       nextFeatures: [
-        'Retazo in Spanish, Shortcuts actions included: it follows your Mac\'s language, or you can choose Spanish for Retazo alone',
-        'The Clothesline comes down when you press ⌃⌘L or drag something into the menu bar, and at the top edge of the screen only if you turn that on',
-        'Mission Control hides the Clothesline, clicks pass through its empty parts to the windows underneath, and it goes back up soon after the pointer leaves its cards',
+        'Optional sync for your snippets between your Macs, through a folder you choose in iCloud Drive: off until you turn it on, locked on your Mac with a key only your Macs have, and never your clipboard history',
       ],
     },
     appStoreUrl: 'https://apps.apple.com/us/app/retazo-clipboard-history/id6765705718?mt=12',
@@ -1076,7 +1076,7 @@ export const projects: Project[] = [
       {
         src: retazoClothesline,
         alt: 'The Clothesline under the menu bar: a cord with wooden clothespins holding a Drag Here to Hang spot, a note, and four screenshots on paper cards.',
-        caption: 'Screenshots and clips hang above every window. Drag them into any app, or drag anything toward the top to hang it.',
+        caption: 'Screenshots and clips hang above every window. Drag them into any app, or drag anything into the menu bar to hang it.',
       },
       {
         src: retazoSkins,

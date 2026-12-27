@@ -391,6 +391,29 @@ export const PROJECTS_ES: Record<string, ProjectTranslation> = {
     price: 'US$2.99 (el precio varía según el país)',
     requires: 'macOS 14 o posterior',
     releases: {
+      '2.2': {
+        version: {
+          currentFeatures: [
+            'Retazo en español, con las acciones de Atajos incluidas: sigue el idioma de tu Mac, o puedes elegir español solo para Retazo',
+            'El cordel baja cuando presionas ⌃⌘L o arrastras algo a la barra de menús, y desde el borde superior de la pantalla solo si activas esa opción',
+            'Mission Control oculta el cordel, los clics pasan por sus partes vacías hasta las ventanas de abajo, y vuelve a subir poco después de que el puntero deja sus tarjetas',
+            'El cordel: las capturas de pantalla y los clips se cuelgan de un cordel en la parte superior de la pantalla, por encima de todas las ventanas, listos para arrastrarlos a cualquier app',
+            'Arrastra cualquier cosa a la barra de menús para colgarla, o haz clic derecho en un clip o fragmento y elige Colgar en el cordel',
+            'Arrastra clips directamente desde el panel y la ventana de historial a chats, documentos y campos para subir archivos',
+            'Una carpeta de capturas de pantalla que Retazo vigila, para que cada captura que guardes se cuelgue sola',
+            'Historial del portapapeles en tu barra de menús: texto, enlaces, código e imágenes, cada uno a un clic de volver a tu portapapeles',
+            'Un atajo global, ⌃⌘V, que abre tus clips desde cualquier app sin permisos especiales',
+            'Imágenes con texto en el que puedes buscar, leído en tu Mac con el framework Vision de Apple',
+            'Fragmentos para el texto que escribes una y otra vez, con edición, exportación e importación, y acciones de Atajos',
+            'Copiar como (mayúsculas y minúsculas, Base64, JSON con formato y más) y Copiar juntos para varios clips a la vez',
+            'Tres estilos (Glass, Tech y Notepad), cada uno con su diseño claro y oscuro, además de Liquid Glass en macOS 26',
+            'Las copias de gestores de contraseñas no se guardan, Pausar captura, Olvido automático, códigos de un solo uso que desaparecen y enlaces sin parámetros de rastreo',
+          ],
+          nextFeatures: [
+            'Sincronización opcional de tus fragmentos entre tus Mac, por una carpeta que eliges en iCloud Drive: desactivada hasta que la actives, bajo llave en tu Mac con una llave que solo tienen tus Mac, y nunca con tu historial del portapapeles',
+          ],
+        },
+      },
       '2.0': {
         version: {
           currentFeatures: [
