@@ -43,7 +43,7 @@ export const RetazoPrivacy = () => {
                     </h1>
 
                     <p className="text-zinc-400 light:text-zinc-600 font-mono font-bold mb-10">
-                        Last updated: October 23, 2026
+                        Last updated: December 27, 2026
                     </p>
 
                     <div className="space-y-10 text-zinc-300 light:text-zinc-700 font-medium leading-relaxed">
@@ -294,8 +294,9 @@ export const RetazoPrivacy = () => {
                             </h2>
                             <p>
                                 Retazo uses no third-party SDKs, ad networks, data brokers, or
-                                analytics providers. A few things involve someone else, and none of
-                                them involves Retrac Labs:
+                                analytics providers. A few things involve someone else. Apart from
+                                crash reports and beta testing, none of them tells Retrac Labs
+                                anything about you:
                             </p>
                             <ul className="list-disc pl-5 space-y-3 mt-4 marker:text-fuchsia-400">
                                 <li>
