@@ -13,6 +13,7 @@ import { FielTerms } from './components/FielTerms';
 import { HashDropPrivacy } from './components/HashDropPrivacy';
 import { HashDropTerms } from './components/HashDropTerms';
 import { AmbientDeskPrivacy } from './components/AmbientDeskPrivacy';
+import { AmbientDeskTerms } from './components/AmbientDeskTerms';
 import { RetazoPrivacy } from './components/RetazoPrivacy';
 import { GetOnTheRugRedirect, GET_ON_THE_RUG_PRIVACY, APPLE_STANDARD_EULA } from './components/GetOnTheRugRedirect';
 import { EarlyAccess } from './components/EarlyAccess';
@@ -33,7 +34,7 @@ import { STRINGS } from './i18n/strings';
 import { hashFor, parseHash } from './i18n/route';
 import { motion } from 'motion/react';
 
-const STATIC_PAGE_HASHES = ['#/privacy', '#/apunte/privacy', '#/apunte/terms', '#/hash-drop/privacy', '#/hash-drop/terms', '#/ambient-desk/privacy', '#/retazo/privacy', '#/early-access', '#/about', '#/thanks', SYNC_EXPLAINER_PATH];
+const STATIC_PAGE_HASHES = ['#/privacy', '#/apunte/privacy', '#/apunte/terms', '#/hash-drop/privacy', '#/hash-drop/terms', '#/ambient-desk/privacy', '#/ambient-desk/terms', '#/retazo/privacy', '#/early-access', '#/about', '#/thanks', SYNC_EXPLAINER_PATH];
 /* Get On The Rug's old legal routes, which forward to getontherug.co; fold them into the list above next time it is edited. */
 STATIC_PAGE_HASHES.push('#/get-on-the-rug/privacy', '#/get-on-the-rug/terms');
 
@@ -218,6 +219,8 @@ export default function App() {
         <EnglishOnly><HashDropTerms /></EnglishOnly>
       ) : path === '#/ambient-desk/privacy' ? (
         <EnglishOnly><AmbientDeskPrivacy /></EnglishOnly>
+      ) : path === '#/ambient-desk/terms' ? (
+        <EnglishOnly><AmbientDeskTerms /></EnglishOnly>
       ) : path === '#/retazo/privacy' ? (
         <EnglishOnly><RetazoPrivacy /></EnglishOnly>
       ) : path === '#/get-on-the-rug/privacy' ? (

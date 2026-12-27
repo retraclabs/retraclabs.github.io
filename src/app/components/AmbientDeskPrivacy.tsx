@@ -26,7 +26,7 @@ export const AmbientDeskPrivacy = () => {
                     </h1>
 
                     <p className="text-zinc-400 light:text-zinc-600 font-mono font-bold mb-10">
-                        Last updated: October 3, 2026
+                        Last updated: December 27, 2026
                     </p>
 
                     <div className="space-y-10 text-zinc-300 light:text-zinc-700 font-medium leading-relaxed">
@@ -206,8 +206,8 @@ export const AmbientDeskPrivacy = () => {
                             </h2>
                             <p>
                                 Ambient Desk uses no third-party SDKs, ad networks, data brokers, or
-                                analytics providers. A few things involve someone else, and none of
-                                them involves Retrac Labs:
+                                analytics providers. A few things involve someone else. Apart from
+                                beta testing, none of them tells Retrac Labs anything about you:
                             </p>
                             <ul className="list-disc pl-5 space-y-3 mt-4 marker:text-purple-400">
                                 <li>
@@ -227,6 +227,19 @@ export const AmbientDeskPrivacy = () => {
                                     >
                                         Apple’s privacy policy
                                     </a>. That comes from TestFlight, not from Ambient Desk.
+                                </li>
+                                <li>
+                                    <strong className="text-white light:text-zinc-900 font-bold">Buying
+                                    Ambient Desk Pro.</strong> Apple handles the purchase under{' '}
+                                    <a
+                                        href="https://www.apple.com/legal/privacy/"
+                                        className="text-cyan-400 light:text-cyan-700 hover:text-cyan-300 light:hover:text-cyan-800"
+                                    >
+                                        Apple’s privacy policy
+                                    </a>. Ambient Desk never sees your payment details or your Apple
+                                    Account. It learns only whether Pro is unlocked, and keeps that
+                                    answer in its own preferences on your Mac so Pro shows the moment
+                                    the app opens.
                                 </li>
                             </ul>
                             <p className="mt-4">
@@ -299,6 +312,15 @@ export const AmbientDeskPrivacy = () => {
                                     className="text-cyan-400 light:text-cyan-700 hover:text-cyan-300 light:hover:text-cyan-800"
                                 >
                                     retrac.labs@gmail.com
+                                </a>.
+                            </p>
+                            <p className="mt-6 text-sm text-zinc-400 light:text-zinc-600">
+                                See also:{' '}
+                                <a
+                                    href="#/ambient-desk/terms"
+                                    className="text-purple-400 light:text-purple-700 hover:text-purple-300 light:hover:text-purple-800 font-bold"
+                                >
+                                    Ambient Desk Terms of Use
                                 </a>.
                             </p>
                         </section>

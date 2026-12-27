@@ -123,6 +123,7 @@ Current route patterns:
 #/hash-drop/privacy
 #/hash-drop/terms
 #/ambient-desk/privacy
+#/ambient-desk/terms       (linked only from Ambient Desk's privacy page for now)
 #/retazo/privacy
 #/sync                     ("Sync, Locked", linked from the notice card, both privacy policies, and Apunte's page)
 #/get-on-the-rug/privacy   (forwards to getontherug.co/privacy)
